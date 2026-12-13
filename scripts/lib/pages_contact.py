@@ -128,7 +128,7 @@ def build():
             <span class="card__icon">{icon('phoneCall')}</span>
             <h3 data-ar="تواصل مباشر">Direct Contact</h3>
             <ul class="kv">
-              <li><span data-ar="الهاتف · السعودية">Phone · KSA</span><a class="ltr" href="tel:+966539478399">+966 545 520 750</a></li>
+              <li><span data-ar="الهاتف · السعودية">Phone · KSA</span><a class="ltr" href="tel:+966539478399">+966 539 478 399</a></li>
               <li><span data-ar="الهاتف · مصر">Phone · Egypt</span><a class="ltr" href="tel:+201092500454">+20 109 250 0454</a></li>
               <li><span data-ar="البريد الإلكتروني">Email</span><a href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a></li>
             </ul>
@@ -175,6 +175,6 @@ def build():
 
 '''
     return [page('/contact/', title='Contact — Code & Canvas', title_ar='تواصل معنا — Code & Canvas',
-                 desc='Every engagement starts with a conversation. Call, e-mail, or WhatsApp Code & Canvas in KSA (+966 545 520 750) or Egypt (+20 109 250 0454), send a message, or book a free 30-minute strategy call.',
-                 desc_ar='كل مشروع يبدأ بمحادثة. اتصل أو راسل Code & Canvas عبر البريد أو واتساب في السعودية (+966 545 520 750) أو مصر (+20 109 250 0454)، أو أرسل رسالة، أو احجز مكالمة استراتيجية مجانية مدتها 30 دقيقة.',
+                 desc='Every engagement starts with a conversation. Call, e-mail, or WhatsApp Code & Canvas in KSA (+966 539 478 399) or Egypt (+20 109 250 0454), send a message, or book a free 30-minute strategy call.',
+                 desc_ar='كل مشروع يبدأ بمحادثة. اتصل أو راسل Code & Canvas عبر البريد أو واتساب في السعودية (+966 539 478 399) أو مصر (+20 109 250 0454)، أو أرسل رسالة، أو احجز مكالمة استراتيجية مجانية مدتها 30 دقيقة.',
                  nav='contact', body=body)]

@@ -20,7 +20,7 @@ window.PROPOSAL = {
     website: 'codeandcanvas.net',
     websiteUrl: 'https://codeandcanvas.net',
     email: 'info@codeandcanvas.net', // from the live site's contact details
-    whatsapp: '966545520750', // KSA WhatsApp Business, from the live site (international format, no "+")
+    whatsapp: '966539478399', // KSA WhatsApp Business, from the live site (international format, no "+")
     bookingUrl: 'https://codeandcanvas.net/contact/', // the live site's discovery-call page
     year: 2026,
   },

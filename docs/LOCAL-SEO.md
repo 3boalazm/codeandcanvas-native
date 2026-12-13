@@ -4,7 +4,7 @@
 
 | Market | Route | NAP record |
 | --- | --- | --- |
-| Saudi Arabia | `/saudi-arabia/` and `/ar/saudi-arabia/` | Al Khobar, KSA · +966 54 552 0750 · info@codeandcanvas.net · Sun–Thu 09:00–18:00 AST |
+| Saudi Arabia | `/saudi-arabia/` and `/ar/saudi-arabia/` | Al Khobar, KSA · +966 53 947 8399 · info@codeandcanvas.net · Sun–Thu 09:00–18:00 AST |
 | Egypt | `/egypt/` and `/ar/egypt/` | Al Obour City, Egypt · +20 109 250 0454 · info@codeandcanvas.net · Sun–Thu 09:00–18:00 |
 
 The same phone numbers, email, hours and language statement appear in the header, footer, `/contact/`, `/book/`, both market pages and the Organization JSON-LD. Each market page emits `ProfessionalService` schema with `areaServed`, `openingHoursSpecification` and a `parentOrganization` reference.

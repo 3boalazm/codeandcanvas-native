@@ -775,7 +775,7 @@ def page():
       <blockquote>{t("We don’t approach projects as a collection of services. We approach them as opportunities to build something that works better.", "لا نتعامل مع المشاريع كمجموعة خدمات، بل كفرص لبناء شيء يعمل بشكل أفضل.")}</blockquote>
     </div>
     <div class="markets reveal">
-      <figure class="market"><img src="{IMG["riyadh"]}" alt="" loading="lazy" decoding="async"><figcaption><b>{t("Saudi Arabia", "السعودية")}</b><span class="phone">+966 54 552 0750</span></figcaption></figure>
+      <figure class="market"><img src="{IMG["riyadh"]}" alt="" loading="lazy" decoding="async"><figcaption><b>{t("Saudi Arabia", "السعودية")}</b><span class="phone">+966 53 947 8399</span></figcaption></figure>
       <figure class="market"><img src="{IMG["cairo"]}" alt="" loading="lazy" decoding="async"><figcaption><b>{t("Egypt", "مصر")}</b><span class="phone">+20 109 250 0454</span></figcaption></figure>
       <p class="credit">{t(*ILLU)}</p>
     </div>
@@ -861,7 +861,7 @@ def page():
       <a class="btn-ghost btn-lg" href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a>
     </div>
     <ul class="contact-list">
-      <li><span class="lbl">{t("Saudi Arabia", "السعودية")}</span><a href="https://wa.me/966545520750" target="_blank" rel="noopener" dir="ltr">+966 54 552 0750</a></li>
+      <li><span class="lbl">{t("Saudi Arabia", "السعودية")}</span><a href="https://wa.me/966539478399" target="_blank" rel="noopener" dir="ltr">+966 53 947 8399</a></li>
       <li><span class="lbl">{t("Egypt", "مصر")}</span><a href="https://wa.me/201092500454" target="_blank" rel="noopener" dir="ltr">+20 109 250 0454</a></li>
       <li><span class="lbl">{t("Website", "الموقع")}</span><a href="https://codeandcanvas.net/" dir="ltr">codeandcanvas.net</a></li>
     </ul>

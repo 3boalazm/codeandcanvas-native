@@ -164,7 +164,7 @@ def build():
           </div>
           <div class="callout__actions">
             {btn('Book a free 30-min call', 'احجز مكالمة مجانية · 30 دقيقة', '/book/')}
-            <a class="text-link" href="https://wa.me/966545520750" target="_blank" rel="noopener">{icon('chat')}<span data-ar="واتساب · السعودية (التقنية)">WhatsApp · KSA (Technology)</span></a>
+            <a class="text-link" href="https://wa.me/966539478399" target="_blank" rel="noopener">{icon('chat')}<span data-ar="واتساب · السعودية (التقنية)">WhatsApp · KSA (Technology)</span></a>
             <a class="text-link" href="https://wa.me/201092500454" target="_blank" rel="noopener">{icon('chat')}<span data-ar="واتساب · مصر (الإبداع)">WhatsApp · EG (Creative)</span></a>
           </div>
         </div>

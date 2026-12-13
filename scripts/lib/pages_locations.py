@@ -67,7 +67,7 @@ def local(x):
             <li><span data-ar="الموقع">Location</span><b data-ar="{esc(x['city_ar'])}">{esc(x['city'])}</b></li>
             <li><span data-ar="الهاتف">Phone</span><b><a class="ltr" href="tel:{esc(x['phone'].replace(' ', ''))}">{esc(x['phone'])}</a></b></li>
             <li><span data-ar="البريد">Email</span><b><a class="ltr" href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a></b></li>
-            <li><span data-ar="واتساب">WhatsApp</span><b><a class="ltr" href="https://wa.me/966545520750" target="_blank" rel="noopener">+966 54 552 0750</a></b></li>
+            <li><span data-ar="واتساب">WhatsApp</span><b><a class="ltr" href="https://wa.me/966539478399" target="_blank" rel="noopener">+966 53 947 8399</a></b></li>
             <li><span data-ar="ساعات العمل">Office hours</span><b class="ltr" data-ar="{esc(x['hours_ar'])}">{esc(x['hours'])}</b></li>
             <li><span data-ar="اللغات">Languages</span><b data-ar="العربية · الإنجليزية">Arabic · English</b></li>
           </ul>

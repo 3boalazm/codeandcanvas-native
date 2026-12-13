@@ -83,7 +83,7 @@ def crumbs(items):
 def closing(kicker, kicker_ar, title_html, text, text_ar, buttons, contact=True):
     btns = ''.join(buttons[:2])
     contact_html = ('<p class="closing__contact"><a href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a> · '
-                    '<a class="ltr" href="tel:+966545520750">+966 54 552 0750</a> · <a class="ltr" href="tel:+201092500454">+20 109 250 0454</a></p>') if contact else ''
+                    '<a class="ltr" href="tel:+966539478399">+966 53 947 8399</a> · <a class="ltr" href="tel:+201092500454">+20 109 250 0454</a></p>') if contact else ''
     return f'''
       <section class="section container section--tight" aria-label="Next step" data-ar-label="الخطوة التالية">
         <div class="closing" data-reveal>

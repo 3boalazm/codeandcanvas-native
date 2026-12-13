@@ -197,6 +197,8 @@ function arHref(ref) {
   const [base, ...rest] = ref.split('#');
   const [path, query] = base.split('?');
   if (path === '/ar/' || path.startsWith('/ar/')) return ref;
+  // The company profile is one bilingual page that switches language itself.
+  if (path === '/profile/') return `/profile/?lang=ar${rest.length ? `#${rest.join('#')}` : ''}`;
   const target = path === '/' || path === '' ? '/ar/' : `/ar${path}`;
   return `${target}${query ? `?${query}` : ''}${rest.length ? `#${rest.join('#')}` : ''}`;
 }

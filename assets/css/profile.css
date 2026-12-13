@@ -567,3 +567,19 @@ html[lang='ar'].js .cover-title { font-size: clamp(48px, min(8vw, 10.5vh), 128px
   .js .wcard-kicker { display: none; }
   .js .work .ch-title { font-size: clamp(30px, min(3.6vw, 7vh), 60px); }
 }
+
+/* brand worlds */
+.bcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.bcard { display: flex; flex-direction: column; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--glass); transition: border-color .35s; }
+.bcard:hover { border-color: var(--acc); }
+.bcard-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--panel); border-bottom: 1px solid var(--line); }
+.bcard-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.bcard-body { display: grid; gap: 8px; padding: 18px 20px 20px; align-content: start; flex: 1; }
+.bcard-body h3 { font: 700 clamp(22px, 1.8vw, 28px)/1.15 var(--f-display); margin: 0; }
+.bcard-body p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.bcard-around b { color: var(--acc); margin-inline-end: 4px; }
+.bcard .case-link { margin-top: 6px; justify-self: start; }
+@media (min-width: 900px) {
+  .js .bcards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .js .bcard-img { aspect-ratio: 16 / 8; }
+}

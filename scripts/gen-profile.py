@@ -63,6 +63,7 @@ CHAPTERS = [
     ("clients", "Who we serve", "لمن نعمل"),
     ("founders", "Founders", "المؤسسون"),
     ("work", "Selected work", "أعمال مختارة"),
+    ("brands", "Brand worlds", "عوالم العلامات"),
     ("index", "All work", "كل الأعمال"),
     ("why", "Why us", "لماذا نحن"),
     ("commitment", "Commitment", "التزامنا"),
@@ -372,6 +373,41 @@ CASES = [
         ],
     },
     {
+        "id": "ummah", "acc": "gold",
+        "name": ("Ummah Academy", "أكاديمية الأمة"),
+        "kicker": ("Education · Website & academy portal", "التعليم · موقع وبوابة إدارة الأكاديمية"),
+        "client": ("Ummah Academy, online Quran and Arabic school", "أكاديمية الأمة، مدرسة أونلاين للقرآن والعربية"),
+        "year": "2026",
+        "status": ("Live", "يعمل"),
+        "disciplines": ["brand", "digital", "tech"],
+        "url": "https://ummahacademy.net",
+        "one": ("Live one-to-one Quran, Tajweed, Arabic and Islamic studies with Al-Azhar teachers: a public website for families, and a portal that runs the academy.",
+                "حصص فردية مباشرة في القرآن والتجويد والعربية والدراسات الإسلامية مع معلمين أزهريين: موقع عام للأسر، وبوابة تدير الأكاديمية."),
+        "challenge": ("Families abroad need to trust a teacher before they pay, and the academy was running requests, students, teachers, sessions and subscriptions in scattered places.",
+                      "الأسر في الخارج تحتاج أن تثق في المعلم قبل أن تدفع، والأكاديمية كانت تدير الطلبات والطلاب والمعلمين والحصص والاشتراكات في أماكن متفرقة."),
+        "approach": ("Two doors for parents on the website: book two free sessions, or find your level in a three-minute test. Every request from the site lands in one Arabic workspace that runs the academy day to day.",
+                     "بابان لولي الأمر في الموقع: احجز حصتين مجانيتين، أو اعرف مستواك في اختبار من ثلاث دقائق. وكل طلب من الموقع يصل إلى مساحة عمل عربية واحدة تدير الأكاديمية يومًا بيوم."),
+        "scope": [("Website UX/UI & build", "تصميم وتطوير الموقع"), ("Academy portal", "بوابة إدارة الأكاديمية"),
+                  ("Bilingual system, light & dark", "نظام ثنائي اللغة بوضعين فاتح وداكن"), ("Language & currency for families abroad", "اللغة والعملة للأسر في الخارج"),
+                  ("Tilawa recitation companion", "رفيق التلاوة «تلاوة»")],
+        "solution": ("A bilingual public site in light and dark with language and currency switchers, and portal.ummahacademy.net for requests, families, students, teachers, sessions, subscriptions and follow-ups. Inside it, Tilawa follows a student’s recitation word by word, with the audio kept on the device.",
+                     "موقع عام ثنائي اللغة بوضعين فاتح وداكن مع اختيار اللغة والعملة، وبوابة portal.ummahacademy.net للطلبات والأسر والطلاب والمعلمين والحصص والاشتراكات والمتابعات. وبداخلها «تلاوة» تتابع تلاوة الطالب كلمة بكلمة، والصوت يبقى على الجهاز."),
+        "highlights": [
+            ("Objections answered under the button: no card needed, female teachers available, cancel anytime", "الاعتراضات مُجاب عنها تحت الزر: لا بطاقة مطلوبة، معلمات متاحات، إلغاء في أي وقت"),
+            ("“Needs your attention”: new requests, overdue follow-ups, renewals and failed payments, each with its count", "«يحتاج انتباهك»: الطلبات الجديدة والمتابعات المتأخرة والتجديدات والمدفوعات الفاشلة، كلٌّ بعدده"),
+            ("Tilawa marks missed, extra or different words as you recite", "«تلاوة» تعلّم الكلمات الفائتة أو الزائدة أو المختلفة أثناء التلاوة"),
+        ],
+        "outcome": ("Live at ummahacademy.net with the portal in daily use. Names and figures in the portal screen are blurred; no enrolment numbers are claimed.",
+                    "يعمل على ummahacademy.net والبوابة مستخدمة يوميًا. الأسماء والأرقام في شاشة البوابة مموّهة، ولا نزعم أرقام تسجيل."),
+        "measure": ("Free-session requests that become a paid subscription", "طلبات الحصص المجانية التي تتحول لاشتراك مدفوع"),
+        "screens": [
+            ("ummah-dark.webp", ("Website · dark", "الموقع · داكن"), ("One promise and two doors: two free sessions, or a three-minute level test.", "وعد واحد وبابان: حصتان مجانيتان، أو اختبار مستوى من ثلاث دقائق.")),
+            ("ummah-home.webp", ("Website · light", "الموقع · فاتح"), ("The same page by day, with objections answered under the button.", "الصفحة نفسها نهارًا، والاعتراضات مُجاب عنها تحت الزر.")),
+            ("ummah-portal.webp", ("Academy portal", "بوابة الأكاديمية"), ("What needs attention today, and every website request in one place.", "ما يحتاج انتباهك اليوم، وكل طلبات الموقع في مكان واحد.")),
+            ("ummah-tilawa.webp", ("Tilawa", "تلاوة"), ("Follows the recitation word by word; audio stays on the device.", "تتابع التلاوة كلمة بكلمة، والصوت يبقى على الجهاز.")),
+        ],
+    },
+    {
         "id": "nasaq", "acc": "violet",
         "name": ("Nasaq PMO", "نسق PMO"),
         "kicker": ("Enterprise · Strategy execution", "مؤسسي · تنفيذ الاستراتيجية"),
@@ -454,11 +490,36 @@ MORE = [
     {"name": ("Mahtool", "محتول"), "cat": "tools", "status": ("Live", "يعمل"),
      "one": ("Speech-to-text studio: upload or record, get clean editable text. Four engines behind one route take over from each other on rate limits or failures; keys never reach the browser.", "استوديو تحويل الكلام إلى نص: ارفع أو سجّل واحصل على نص نظيف قابل للتعديل. أربعة محركات خلف مسار واحد يتسلّم كلٌّ منها من الآخر عند التعثّر، والمفاتيح لا تصل للمتصفح."),
      "img": "mahtool-studio.webp", "url": "", "stack": "Next.js · Deepgram · Gladia · AssemblyAI · Speechmatics"},
+    {"name": ("Axiom", "أكسيوم"), "cat": "research", "status": ("Live", "يعمل"),
+     "one": ("Bilingual academic platform for a statistician and researcher: publications, research areas linked to evidence, a lab and metrics, every number shown with its source and date.", "منصة أكاديمية ثنائية اللغة لباحث إحصائي: المنشورات ومجالات البحث مربوطة بالأدلة ومختبر ومؤشرات، وكل رقم معروض بمصدره وتاريخه."),
+     "img": "ax-hero.webp", "url": "https://ibrahim-taha-axiom.vercel.app", "stack": "Editorial site · EN / AR · dark / light"},
+    {"name": ("Craft Egypt", "تراث حي"), "cat": "commerce", "status": ("Live", "يعمل"),
+     "one": ("A living archive and store for Egyptian handmade crafts, where every piece carries its maker’s name, region and lead time.", "أرشيف حي ومتجر للحرف اليدوية المصرية، كل قطعة فيه تحمل اسم صانعها ومنطقتها ومدة تنفيذها."),
+     "img": "craft-product.webp", "url": "https://craft-egypt.vercel.app", "stack": "Marketplace · 15 crafts · 10 regions"},
+    {"name": ("Art Reflection", "آرت ريفلكشن"), "cat": "commerce", "status": ("Demo store · nothing is charged", "متجر تجريبي · لا يتم أي دفع"),
+     "one": ("Framed art, ready to hang. A wall studio lets you hang the works on your own wall at real size before you order.", "لوحات مؤطّرة جاهزة للتعليق. استوديو الحائط يتيح لك تعليق الأعمال على حائطك بمقاسها الحقيقي قبل الطلب."),
+     "img": "art-studio.webp", "url": "https://art-reflection.vercel.app/ar", "stack": "E-commerce · AR / EN"},
+    {"name": ("Rifq", "رفق"), "cat": "wellbeing", "status": ("UI/UX design · review copy", "تصميم UI/UX · نسخة مراجعة"),
+     "one": ("A calm habit-recovery space: help one tap away, locked sections that say why, a quick-hide button and three themes.", "مساحة هادئة للتعافي من العادات: المساعدة على بُعد نقرة، وأقسام مقفلة تقول السبب، وزر إخفاء سريع وثلاثة أوضاع للعرض."),
+     "img": "rifq.webp", "url": "https://rifq-ui.vercel.app", "stack": "UI/UX design · virtual data"},
+]
+# Brand worlds: identity-led storefronts.
+BRANDS = [
+    {"name": ("Maqloob", "مقلوب"), "img": "maqloob.webp", "url": "https://maqloop.vercel.app", "acc": "teal",
+     "one": ("Independent streetwear in numbered drops. Egyptian street-talk headlines, a hand-drawn wordmark, sticker colours on cream.", "ملابس شارع مستقلة في إصدارات مرقّمة. عناوين بلغة الشارع المصري، وشعار مرسوم باليد، وألوان ملصقات على خلفية كريمية."),
+     "around": ("Proof: every piece is numbered with a certificate, the founding drop is 25 pieces, and “help me choose” handles sizing.", "الإثبات: كل قطعة مرقّمة بشهادة، والإصدار الأول ٢٥ قطعة، و«ساعدني أختار» يتولى المقاسات.")},
+    {"name": ("Cindar", "سندار"), "img": "cindar.webp", "url": "https://cindar-web.vercel.app", "acc": "gold",
+     "one": ("Egyptian luxury perfumes, each one a story from “the book of Cindar”. Warm amber and wood, a calligraphic mark, a classical serif for numbers.", "عطور مصرية فاخرة، كل عطر حكاية من «كتاب سندار». كهرماني وخشبي دافئ، وعلامة بالخط العربي، وخط كلاسيكي للأرقام."),
+     "around": ("Trying before buying: start with a tester, pick a scent in a one-minute quiz, pay on delivery.", "التجربة قبل الشراء: ابدأ بعيّنة، واختر عطرك في اختبار من دقيقة، وادفع عند الاستلام.")},
+    {"name": ("Oltrè Collective", "أولتري"), "img": "oltre.webp", "url": "https://momo-shop.vercel.app", "acc": "pink",
+     "one": ("Urban menswear in English. Photo-led, heavy condensed type, one hot orange on near-black: gritty, confident, direct.", "أزياء رجالية حضرية بالإنجليزية. تقودها الصورة، بخط عريض مضغوط ولون برتقالي واحد على شبه أسود: خشن وواثق ومباشر."),
+     "around": ("The drop: one seasonal story on the first screen, then the latest pieces, then the community.", "الإصدار: قصة موسمية واحدة في الشاشة الأولى، ثم أحدث القطع، ثم المجتمع.")},
 ]
 # The featured cases also appear in the index.
 CAT = {"health": ("Healthcare", "الرعاية الصحية"), "commerce": ("Commerce", "التجارة"), "ops": ("Operations", "العمليات"),
-       "tools": ("Tools", "الأدوات"), "privacy": ("Privacy", "الخصوصية"), "edu": ("Education", "التعليم"), "arch": ("Architecture", "المعمارية")}
-FEATURED_CAT = {"istirdad": "health", "npf": "commerce", "erp": "ops", "physio": "arch", "hlos": "edu", "nasaq": "ops", "rawnaq": "tools"}
+       "tools": ("Tools", "الأدوات"), "privacy": ("Privacy", "الخصوصية"), "edu": ("Education", "التعليم"), "arch": ("Architecture", "المعمارية"),
+       "research": ("Research", "البحث"), "wellbeing": ("Wellbeing", "العافية"), "brand": ("Brand worlds", "عوالم العلامات")}
+FEATURED_CAT = {"istirdad": "health", "npf": "commerce", "erp": "ops", "physio": "arch", "hlos": "edu", "nasaq": "ops", "rawnaq": "tools", "ummah": "edu"}
 
 
 def img_src(name):
@@ -562,6 +623,19 @@ def render_case_cards():
     return '<ul class="wcards">' + "".join(out) + "</ul>"
 
 
+def render_brands():
+    out = []
+    for b in BRANDS:
+        host = b["url"].replace("https://", "")
+        out.append(f'''<li class="bcard reveal" data-acc="{b["acc"]}">
+  <div class="bcard-img"><img src="{SHOT + b["img"]}" alt="{escape(b["name"][0])}" loading="lazy" decoding="async"></div>
+  <div class="bcard-body"><h3>{t(*b["name"])}</h3><p>{t(*b["one"])}</p>
+  <p class="bcard-around"><b>{t("Built around", "مبني حول")}</b> {t(*b["around"])}</p>
+  <a class="case-link" href="{b["url"]}" target="_blank" rel="noopener">{escape(host)} <span aria-hidden="true">↗</span></a></div>
+</li>''')
+    return '<ul class="bcards">' + "".join(out) + "</ul>"
+
+
 def render_index():
     rows = []
     for c in CASES:
@@ -569,6 +643,8 @@ def render_index():
         rows.append((c["name"], cat, c["status"], c["one"], img_src(c["screens"][0][0]), f'#case-{c["id"]}', c["url"], True, ""))
     for m in MORE:
         rows.append((m["name"], m["cat"], m["status"], m["one"], SHOT + m["img"], "", m["url"], False, m["stack"]))
+    for b in BRANDS:
+        rows.append((b["name"], "brand", ("Live storefront", "متجر يعمل"), b["one"], SHOT + b["img"], "", b["url"], False, ""))
     cats = sorted({r[1] for r in rows}, key=list(CAT).index)
     chips = [f'<button class="filter" type="button" data-f="all" aria-pressed="true">{t("All", "الكل")} <span class="cnt">{len(rows)}</span></button>']
     for k in cats:
@@ -833,27 +909,33 @@ def page():
   {render_case_cards()}
 </section>
 
+<section class="chapter" id="brands" data-chapter>
+  {chapter_head("11", ("Brand worlds", "عوالم العلامات"), ("Identity first, <em>then the store.</em>", "الهوية أولًا، <em>ثم المتجر.</em>"),
+                ("Three storefronts where the brand decides the experience: voice, type, colour and the one idea each store is built around.", "ثلاثة متاجر تقرر فيها العلامة التجربة: النبرة والخط واللون، والفكرة الواحدة التي بُني حولها كل متجر."))}
+  {render_brands()}
+</section>
+
 <section class="chapter" id="index" data-chapter>
-  {chapter_head("11", ("Index", "الفهرس"), ("All the work, <em>in one place.</em>", "كل الأعمال، <em>في مكان واحد.</em>"))}
+  {chapter_head("12", ("Index", "الفهرس"), ("All the work, <em>in one place.</em>", "كل الأعمال، <em>في مكان واحد.</em>"))}
   {render_index()}
   <p class="note">{t("Product screens captured from the live or demo builds; pre-launch products show their own labelled demo data and business figures are blurred.", "لقطات المنتجات مأخوذة من النسخ الحية أو التجريبية؛ المنتجات قبل الإطلاق تعرض بياناتها التجريبية الموسومة، والأرقام التجارية مموّهة.")}</p>
 </section>
 
 <section class="chapter" id="why" data-chapter>
-  {chapter_head("12", ("Why Code &amp; Canvas", "لماذا كود آند كانفاس"), ("The advantage of a <em>connected approach.</em>", "ميزة <em>النهج المترابط.</em>"),
+  {chapter_head("13", ("Why Code &amp; Canvas", "لماذا كود آند كانفاس"), ("The advantage of a <em>connected approach.</em>", "ميزة <em>النهج المترابط.</em>"),
                 ("Branding, product and technology are often bought as separate projects, which creates fragmented decisions, inconsistent experiences and duplicated effort. We offer a different working model.", "كثيرًا ما تُشترى العلامة والمنتج والتقنية كمشاريع منفصلة، فتتشتت القرارات وتتباين التجارب ويتكرر الجهد. نحن نقدّم نموذج عمل مختلفًا."))}
   {grid_items(WHY, "tiles tiles--4 tiles--compact")}
 </section>
 
 <section class="chapter commitment" id="commitment" data-chapter>
-  {chapter_head("13", ("Our commitment", "التزامنا"), ("A better solution starts with <em>a better question.</em>", "الحل الأفضل يبدأ <em>بسؤال أفضل.</em>"),
+  {chapter_head("14", ("Our commitment", "التزامنا"), ("A better solution starts with <em>a better question.</em>", "الحل الأفضل يبدأ <em>بسؤال أفضل.</em>"),
                 ("Not every business needs a complete transformation. Sometimes the right answer is a new brand system, a better website, an internal tool or an integration, and sometimes it is helping you understand what you actually need before investing.", "ليست كل الشركات بحاجة لتحوّل كامل. أحيانًا الإجابة الصحيحة علامة جديدة أو موقع أفضل أو أداة داخلية أو تكامل، وأحيانًا هي أن نساعدك على فهم ما تحتاجه فعلًا قبل أن تستثمر."))}
   <ol class="manifesto">{commit_html}</ol>
 </section>
 
 <section class="chapter contact" id="contact" data-chapter>
   <div class="contact-inner reveal">
-    <p class="eyebrow"><span class="ch-num">14</span>{t("Let’s build what comes next", "لنبنِ ما هو قادم")}</p>
+    <p class="eyebrow"><span class="ch-num">15</span>{t("Let’s build what comes next", "لنبنِ ما هو قادم")}</p>
     <h2 class="contact-title">{t("Tell us the problem.<br><em>We’ll define the first step.</em>", "أخبرنا بالمشكلة.<br><em>وسنحدد الخطوة الأولى.</em>")}</h2>
     <p class="ch-lead">{t("Focused projects, long-term collaborations and integrated engagements across brand, product and technology. Our first conversation is about understanding the challenge, evaluating the fit and identifying a practical next step.", "نرحب بالمشاريع المحددة والشراكات الطويلة والمشاريع المتكاملة عبر العلامة والمنتج والتقنية. محادثتنا الأولى لفهم التحدي وتقييم الملاءمة وتحديد خطوة عملية تالية.")}</p>
     <div class="contact-acts">

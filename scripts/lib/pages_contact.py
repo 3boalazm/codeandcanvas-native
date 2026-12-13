@@ -32,7 +32,7 @@ def build():
         <span class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span><span data-ar="تواصل معنا">Get in touch</span></span>
         <h1 class="phero__title" id="page-title" data-reveal style="--d:.08s"><span data-ar="أخبرنا بالمشكلة.">Tell us the problem.</span><br /><span class="grad-text" data-ar="وسنوجّهك إلى الخطوة الأولى.">We point you to the first step.</span></h1>
         <p class="hero__lead" data-reveal style="--d:.16s" data-ar-html="لا نطلب عرضًا تقديميًا ولا مواصفات جاهزة. &lt;strong&gt;رسالة واحدة تصف ما تريد تغييره كافية&lt;/strong&gt; — ونرد خلال يوم عمل واحد بقناة واضحة: مكالمة، سعر، أو «لسنا الخيار المناسب».">No deck and no finished specification required. <strong>One message describing what you want to change is enough</strong> — we reply within one business day with a clear next step: a call, a price, or an honest “we are not the right fit”.</p>
-        <div class="hero__ctas" data-reveal style="--d:.24s">{btn('Message us on WhatsApp', 'راسلنا على واتساب', 'https://wa.me/966545520750', 'primary', 'chat')}{btn('Jump to the form', 'اذهب إلى النموذج', '#message', 'glass', 'arrowDown')}</div>
+        <div class="hero__ctas" data-reveal style="--d:.24s">{btn('Message us on WhatsApp', 'راسلنا على واتساب', 'https://wa.me/966539478399', 'primary', 'chat')}{btn('Jump to the form', 'اذهب إلى النموذج', '#message', 'glass', 'arrowDown')}</div>
       </section>
 
       <!-- ░░ What happens next ░░ -->
@@ -58,7 +58,7 @@ def build():
       <!-- ░░ Form + booking ░░ -->
       <section class="section container section--tight" id="message" aria-labelledby="form-title">
         <div class="grid grid--side">
-          <form class="form-card glass form" data-form="contact" data-integration="contact" data-whatsapp="966545520750" data-mail="info@codeandcanvas.net" data-subject="Website inquiry — Code &amp; Canvas" data-endpoint="" novalidate data-reveal>
+          <form class="form-card glass form" data-form="contact" data-integration="contact" data-whatsapp="966539478399" data-mail="info@codeandcanvas.net" data-subject="Website inquiry — Code &amp; Canvas" data-endpoint="" novalidate data-reveal>
             <h2 id="form-title" data-ar="أرسل لنا رسالة">Send us a message</h2>
             <p class="lead" data-ar="أخبرنا عن مشروعك أو تحدّيك أو سؤالك — وسنرد عليك بوضوح، لا بعرض مبيعات.">Tell us about your project, challenge, or question — we'll get back to you with clarity, not a sales pitch.</p>
             <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
@@ -128,7 +128,7 @@ def build():
             <span class="card__icon">{icon('phoneCall')}</span>
             <h3 data-ar="تواصل مباشر">Direct Contact</h3>
             <ul class="kv">
-              <li><span data-ar="الهاتف · السعودية">Phone · KSA</span><a class="ltr" href="tel:+966545520750">+966 545 520 750</a></li>
+              <li><span data-ar="الهاتف · السعودية">Phone · KSA</span><a class="ltr" href="tel:+966539478399">+966 545 520 750</a></li>
               <li><span data-ar="الهاتف · مصر">Phone · Egypt</span><a class="ltr" href="tel:+201092500454">+20 109 250 0454</a></li>
               <li><span data-ar="البريد الإلكتروني">Email</span><a href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a></li>
             </ul>
@@ -159,7 +159,7 @@ def build():
           <article class="panel contact-card contact-card--wa" data-reveal style="--d:.16s">
             <span class="card__icon">{icon('chat')}</span>
             <h3 data-ar="أسرع استجابة">Fastest Response</h3>
-            <a class="wa-big" href="https://wa.me/966545520750" target="_blank" rel="noopener">
+            <a class="wa-big" href="https://wa.me/966539478399" target="_blank" rel="noopener">
               <strong data-ar="راسلنا على واتساب">Message us on WhatsApp</strong>
               <span data-ar="نرد عادةً خلال ساعات قليلة">Usually replies within a few hours</span>
             </a>

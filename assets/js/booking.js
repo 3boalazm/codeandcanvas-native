@@ -41,7 +41,7 @@
     statusEl.className = `form__status ${ok ? 'is-ok' : 'is-err'}`;
     statusEl.innerHTML = `${CC.icon(ok ? 'check' : 'alert')}<div>${html}</div>`;
   };
-  const manual = () => `<p>${L('We could not confirm the booking automatically.', 'لم نتمكن من تأكيد الحجز آليًا.')}</p><p><a href="https://wa.me/966545520750?text=${encodeURIComponent(L('I would like to book a 30-minute discovery call.', 'أرغب في حجز مكالمة استكشافية 30 دقيقة.'))}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:info@codeandcanvas.net?subject=Discovery%20call">info@codeandcanvas.net</a></p><p>${L('Nothing was reserved yet — please finish the request in your chosen app.', 'لم يُحجز شيء بعد — أكمل الطلب في التطبيق الذي تختاره.')}</p>`;
+  const manual = () => `<p>${L('We could not confirm the booking automatically.', 'لم نتمكن من تأكيد الحجز آليًا.')}</p><p><a href="https://wa.me/966539478399?text=${encodeURIComponent(L('I would like to book a 30-minute discovery call.', 'أرغب في حجز مكالمة استكشافية 30 دقيقة.'))}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:info@codeandcanvas.net?subject=Discovery%20call">info@codeandcanvas.net</a></p><p>${L('Nothing was reserved yet — please finish the request in your chosen app.', 'لم يُحجز شيء بعد — أكمل الطلب في التطبيق الذي تختاره.')}</p>`;
 
   const fmtDate = (iso) => {
     try {

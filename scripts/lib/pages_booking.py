@@ -127,7 +127,7 @@ def build():
             <div class="panel tier" data-reveal style="--d:.12s">
               <h3 data-ar="تحتاج مساعدة قبل الحجز؟">Need help before booking?</h3>
               <p style="margin:8px 0" data-ar="راسلنا على واتساب أو اتصل؛ سنوجّهك للتخصص الصحيح.">Message us on WhatsApp or call — we will point you to the right specialty.</p>
-              <a class="text-link" href="https://wa.me/966545520750" target="_blank" rel="noopener"><span data-ar="واتساب ↗">WhatsApp ↗</span></a>
+              <a class="text-link" href="https://wa.me/966539478399" target="_blank" rel="noopener"><span data-ar="واتساب ↗">WhatsApp ↗</span></a>
             </div>
           </aside>
         </div>

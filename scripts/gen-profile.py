@@ -234,37 +234,70 @@ CASES = [
     {
         "id": "npf", "acc": "violet",
         "name": ("Nile Pharma Food", "نايل فارما فود"),
-        "kicker": ("Integrated engagement · Commerce + ERP", "مشروع متكامل · تجارة إلكترونية + ERP"),
+        "kicker": ("Commerce · Storefront, app & admin", "تجارة إلكترونية · متجر وتطبيق ولوحة إدارة"),
         "client": ("Nile Pharma Food, Egypt", "نايل فارما فود، مصر"),
         "year": "2026",
-        "status": ("Storefront live · ERP internal", "المتجر يعمل · الـ ERP داخلي"),
-        "disciplines": ["brand", "digital", "tech"],
+        "status": ("Live", "يعمل"),
+        "disciplines": ["brand", "digital"],
         "url": "https://nilepharmafood.com",
-        "one": ("Website, installable app and admin for a distributor of food supplements and medical devices, connected at the back end to an internal ERP for sales, invoicing, collection and stock.",
-                "موقع وتطبيق قابل للتثبيت ولوحة إدارة لموزّع مكمّلات غذائية وأجهزة طبية، مربوط من الخلف بنظام ERP داخلي للمبيعات والفواتير والتحصيل والمخزون."),
-        "challenge": ("Supplement buyers meet bold claims and little information, so the brand had to inform first and sell second. Behind the store, sales, collection and stock lived in separate sheets, and field teams had no single place to start the day.",
-                      "يواجه مشترو المكمّلات ادعاءات كبيرة ومعلومات قليلة، فكان على العلامة أن تُعلِم أولًا ثم تبيع. وخلف المتجر كانت المبيعات والتحصيل والمخزون في جداول منفصلة، ولم يكن لفرق الميدان مكان واحد يبدأون منه يومهم."),
-        "approach": ("One connected system instead of three vendors: a content-led storefront where health claims carry their source, one admin for content, catalogue and orders, and an ERP built as an operations centre with role-based permissions and an assistant that guides but never executes transactions.",
-                     "نظام واحد مترابط بدل ثلاثة موردين: متجر يقوده المحتوى وتحمل فيه الادعاءات الصحية مصدرها، ولوحة إدارة واحدة للمحتوى والكتالوج والطلبات، وERP مبني كمركز عمليات بصلاحيات حسب الدور ومساعد يرشد ولا ينفّذ أي معاملة."),
+        "one": ("Website, installable app and admin for an Egyptian distributor of food supplements and medical devices, built to inform first and sell second.",
+                "موقع وتطبيق قابل للتثبيت ولوحة إدارة لموزّع مصري للمكمّلات الغذائية والأجهزة الطبية، مبني ليُعلِم أولًا ثم يبيع."),
+        "challenge": ("Supplement buyers meet bold claims and little information. The brand needed a store people could trust, and a team that could run content, catalogue and orders without a developer for every change.",
+                      "يواجه مشترو المكمّلات ادعاءات كبيرة ومعلومات قليلة. كانت العلامة تحتاج متجرًا يثق فيه الناس، وفريقًا يدير المحتوى والكتالوج والطلبات دون مطوّر لكل تعديل."),
+        "approach": ("Content-led commerce: health notes carry their source, help starts from the customer’s question (“Ask NPF”), and one admin runs everything. The store shares its back end with the company ERP so orders do not live in two places.",
+                     "تجارة يقودها المحتوى: الملاحظات الصحية تحمل مصدرها، والمساعدة تبدأ من سؤال العميل («اسأل NPF»)، ولوحة إدارة واحدة تدير كل شيء. ويشارك المتجر الخلفية مع نظام الـ ERP حتى لا تعيش الطلبات في مكانين."),
         "scope": [("Visual direction", "التوجيه البصري"), ("Storefront UX/UI & build", "تصميم وتطوير المتجر"),
-                  ("Installable PWA", "تطبيق PWA قابل للتثبيت"), ("Admin & catalogue tooling", "لوحة الإدارة وأدوات الكتالوج"),
-                  ("ERP services & dashboard", "خدمات الـ ERP ولوحته"), ("Database & code review", "مراجعة قواعد البيانات والكود")],
-        "solution": ("A bilingual storefront in light and dark with “Ask NPF”, product pages in 3D and an installable app, running on shared hosting with a PHP/MySQL admin API. The ERP is a pnpm/Turborepo monorepo of NestJS services (IAM, organization, products with batches, FEFO inventory, CRM, sales, accounting, incentives, audit) behind a Next.js dashboard.",
-                     "متجر ثنائي اللغة بوضعين فاتح وداكن مع «اسأل NPF» وصفحات منتجات ثلاثية الأبعاد وتطبيق قابل للتثبيت، يعمل على استضافة مشتركة مع واجهة إدارة PHP/MySQL. أما الـ ERP فمستودع موحّد من خدمات NestJS (الهوية، المؤسسة، المنتجات بالتشغيلات، مخزون FEFO، CRM، المبيعات، المحاسبة، الحوافز، التدقيق) خلف لوحة Next.js."),
+                  ("Installable PWA", "تطبيق PWA قابل للتثبيت"), ("Product pages in 3D", "صفحات منتجات ثلاثية الأبعاد"),
+                  ("Admin & catalogue tooling", "لوحة الإدارة وأدوات الكتالوج")],
+        "solution": ("A bilingual storefront in light and dark with “Ask NPF”, product pages in 3D, saved items and an installable app, running on shared hosting with a PHP/MySQL admin API and idempotent schema migrations.",
+                     "متجر ثنائي اللغة بوضعين فاتح وداكن مع «اسأل NPF» وصفحات منتجات ثلاثية الأبعاد وقائمة محفوظات وتطبيق قابل للتثبيت، يعمل على استضافة مشتركة مع واجهة إدارة PHP/MySQL وترحيلات قاعدة بيانات آمنة للتكرار."),
         "highlights": [
-            ("Information before the sale: sourced health notes on product pages", "المعلومة قبل البيع: ملاحظات صحية موثّقة المصدر في صفحات المنتجات"),
-            ("One admin runs content, catalogue and orders", "لوحة إدارة واحدة للمحتوى والكتالوج والطلبات"),
-            ("FEFO stock allocation with batch tracking", "صرف المخزون بنظام FEFO مع تتبّع التشغيلات"),
-            ("Charts that explain themselves: “order value is not net profit”", "رسوم تشرح نفسها: «قيمة الطلب ليست صافي الربح»"),
+            ("Information before the sale: sourced health notes", "المعلومة قبل البيع: ملاحظات صحية موثّقة المصدر"),
+            ("A persistent help bar: search (Ctrl K), Ask NPF, saved items", "شريط مساعدة ثابت: بحث (Ctrl K) واسأل NPF والمحفوظات"),
+            ("One admin for content, catalogue and orders", "لوحة إدارة واحدة للمحتوى والكتالوج والطلبات"),
         ],
-        "outcome": ("Storefront and admin are live at nilepharmafood.com; the ERP runs internally behind sign-in. No sales figures are published here.",
-                    "المتجر ولوحة الإدارة يعملان على nilepharmafood.com، والـ ERP يعمل داخليًا خلف تسجيل الدخول. لا ننشر هنا أي أرقام مبيعات."),
-        "measure": ("Questions asked through “Ask NPF” per product visit · order-to-invoice time", "الأسئلة عبر «اسأل NPF» لكل زيارة منتج · الزمن من الطلب إلى الفاتورة"),
+        "outcome": ("Live at nilepharmafood.com with its admin in daily use. No sales figures are published here.",
+                    "يعمل على nilepharmafood.com ولوحة الإدارة مستخدمة يوميًا. لا ننشر هنا أي أرقام مبيعات."),
+        "measure": ("Questions asked through “Ask NPF” per product-page visit", "الأسئلة عبر «اسأل NPF» لكل زيارة لصفحة منتج"),
         "screens": [
             ("npf-home.webp", ("Storefront home", "الصفحة الرئيسية للمتجر"), ("A bold Arabic display line in a frosted panel over real photography; help stays one tap away.", "سطر عربي عريض داخل لوح زجاجي فوق تصوير حقيقي، والمساعدة على بُعد نقرة.")),
+            ("npf-product.webp", ("Product in 3D", "المنتج ثلاثي الأبعاد"), ("The product page leads with what it is and who it is for.", "صفحة المنتج تبدأ بماهيته ولمن يناسب.")),
             ("npf-ask.webp", ("Ask NPF", "اسأل NPF"), ("Start from your question, not from a product grid.", "ابدأ من سؤالك، لا من شبكة منتجات.")),
             ("npf-admin.webp", ("Admin overview", "نظرة عامة على الإدارة"), ("Content, catalogue and orders in one console.", "المحتوى والكتالوج والطلبات في لوحة واحدة.")),
-            ("erp-dash.webp", ("ERP operations centre", "مركز عمليات الـ ERP"), ("Today’s sales first, then six task cards that say what happens next.", "مبيعات اليوم أولًا، ثم ست بطاقات مهام تقول ما سيحدث بعدها.")),
+            ("npf-admin-products.webp", ("Admin products", "منتجات الإدارة"), ("The owner edits the catalogue without a developer.", "المالك يعدّل الكتالوج دون مطوّر.")),
+        ],
+    },
+    {
+        "id": "erp", "acc": "pink",
+        "name": ("Nile Pharma ERP", "نايل فارما ERP"),
+        "kicker": ("Operations · Enterprise resource planning", "العمليات · تخطيط موارد المؤسسة"),
+        "client": ("Nile Pharma Food, Egypt", "نايل فارما فود، مصر"),
+        "year": "2026",
+        "status": ("Internal · behind sign-in", "داخلي · خلف تسجيل الدخول"),
+        "disciplines": ["digital", "tech"],
+        "url": "",
+        "one": ("The internal ERP behind Nile Pharma Food: sales, invoicing, collection, stock with batches, field visits, incentives and audit, with a work assistant.",
+                "نظام الـ ERP الداخلي خلف نايل فارما فود: المبيعات والفواتير والتحصيل والمخزون بالتشغيلات والزيارات الميدانية والحوافز والتدقيق، مع مساعد عمل."),
+        "challenge": ("Sales, collection and stock lived in separate sheets. Field teams had no single place to start the day, pharma stock needed batch and expiry control, and finance needed a ledger it could audit.",
+                      "كانت المبيعات والتحصيل والمخزون في جداول منفصلة، ولم يكن لفرق الميدان مكان واحد يبدأون منه يومهم، ومخزون الأدوية يحتاج تحكمًا بالتشغيلة والصلاحية، والمالية تحتاج دفترًا قابلًا للتدقيق."),
+        "approach": ("Bounded services, one contract. Each business area is its own service with its own database, events are defined once in an AsyncAPI spec and generated into shared types, so a breaking change fails the build on both sides. The dashboard is an operations centre; the assistant guides by permission and never executes transactions.",
+                     "خدمات بحدود واضحة وعقد واحد. كل مجال عمل خدمة مستقلة بقاعدة بياناتها، والأحداث معرّفة مرة واحدة في مواصفة AsyncAPI وتُولَّد منها أنواع مشتركة، فأي تغيير كاسر يُفشل البناء على الطرفين. اللوحة مركز عمليات، والمساعد يرشد حسب الصلاحيات ولا ينفّذ أي معاملة."),
+        "scope": [("Product & UX/UI", "المنتج وتجربة وواجهة المستخدم"), ("Next.js dashboard", "لوحة Next.js"),
+                  ("9 NestJS services", "9 خدمات NestJS"), ("Event contracts & Kafka bridge", "عقود الأحداث وجسر Kafka"),
+                  ("Production runbook", "دليل تشغيل الإنتاج"), ("Database & code review", "مراجعة قواعد البيانات والكود")],
+        "solution": ("A pnpm/Turborepo monorepo: IAM, organization, products (batches, serialization), FEFO inventory and consignment, CRM, sales with a saga orchestrator, accounting, an audit-safe incentives ledger and an audit aggregator. Services talk over Redpanda (Kafka) with idempotency and dead-letter handling; Postgres runs per service on Neon; everything deploys as one Compose stack on a VPS.",
+                     "مستودع موحّد بـ pnpm وTurborepo: الهوية، والمؤسسة، والمنتجات (تشغيلات وترقيم تسلسلي)، ومخزون FEFO والأمانات، وCRM، والمبيعات بمنسّق saga، والمحاسبة، ودفتر حوافز آمن للتدقيق، ومجمّع تدقيق. تتواصل الخدمات عبر Redpanda (Kafka) مع منع التكرار ومعالجة الرسائل الفاشلة، وPostgres لكل خدمة على Neon، والنشر كحزمة Compose واحدة على خادم VPS."),
+        "highlights": [
+            ("17 event types generated from one AsyncAPI spec", "17 نوع حدث مولّدة من مواصفة AsyncAPI واحدة"),
+            ("FEFO allocation with batch and expiry control", "صرف FEFO مع التحكم بالتشغيلة والصلاحية"),
+            ("Receivables aged from invoice date; “order value is not net profit”", "أعمار الذمم من تاريخ الفاتورة؛ «قيمة الطلب ليست صافي الربح»"),
+            ("Seed admin blocked from production by a deploy check", "حساب المدير التجريبي ممنوع من الإنتاج بفحص عند النشر"),
+        ],
+        "outcome": ("Running internally behind sign-in, connected at the back end to the storefront. No business figures are published here.",
+                    "يعمل داخليًا خلف تسجيل الدخول، ومربوط من الخلف بالمتجر. لا ننشر هنا أي أرقام تجارية."),
+        "measure": ("Time from order to issued invoice · collections recorded the same day", "الزمن من الطلب إلى إصدار الفاتورة · التحصيلات المسجّلة في نفس اليوم"),
+        "screens": [
+            ("erp-dash.webp", ("Operations centre", "مركز العمليات"), ("Today’s sales first, then six task cards that say what happens next.", "مبيعات اليوم أولًا، ثم ست بطاقات مهام تقول ما سيحدث بعدها.")),
             ("erp-copilot.webp", ("Work assistant", "مساعد العمل"), ("Guides by your permissions and never executes transactions.", "يرشد حسب صلاحياتك ولا ينفّذ أي معاملة.")),
         ],
     },
@@ -425,7 +458,7 @@ MORE = [
 # The featured cases also appear in the index.
 CAT = {"health": ("Healthcare", "الرعاية الصحية"), "commerce": ("Commerce", "التجارة"), "ops": ("Operations", "العمليات"),
        "tools": ("Tools", "الأدوات"), "privacy": ("Privacy", "الخصوصية"), "edu": ("Education", "التعليم"), "arch": ("Architecture", "المعمارية")}
-FEATURED_CAT = {"istirdad": "health", "npf": "commerce", "physio": "arch", "hlos": "edu", "nasaq": "ops", "rawnaq": "tools"}
+FEATURED_CAT = {"istirdad": "health", "npf": "commerce", "erp": "ops", "physio": "arch", "hlos": "edu", "nasaq": "ops", "rawnaq": "tools"}
 
 
 def img_src(name):
@@ -510,6 +543,25 @@ def render_case(i, c):
 </article>'''
 
 
+def render_case_cards():
+    out = []
+    for i, c in enumerate(CASES):
+        img = img_src(c["screens"][0][0])
+        out.append(f'''<li class="wcard reveal" data-acc="{c["acc"]}">
+  <a href="#case-{c["id"]}" data-open-case="{c["id"]}" class="wcard-link">
+    <span class="wcard-img"><img src="{img}" alt="" loading="lazy" decoding="async"></span>
+    <span class="wcard-body">
+      <span class="wcard-n">{i + 1:02d}</span>
+      <span class="wcard-name">{t(*c["name"])}</span>
+      <span class="wcard-kicker">{t(*c["kicker"])}</span>
+      <span class="wcard-status"><span class="status">{t(*c["status"])}</span></span>
+      <span class="wcard-open">{t("Open case study", "افتح دراسة الحالة")} <span class="flip" aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</li>''')
+    return '<ul class="wcards">' + "".join(out) + "</ul>"
+
+
 def render_index():
     rows = []
     for c in CASES:
@@ -526,7 +578,7 @@ def render_index():
     for name, cat, status, one, img, anchor, url, feat, stack in rows:
         acts = []
         if anchor:
-            acts.append(f'<a href="{anchor}">{t("Read the case", "اقرأ دراسة الحالة")} <span aria-hidden="true">→</span></a>')
+            acts.append(f'<a href="{anchor}" data-open-case="{anchor[6:]}">{t("Open case", "افتح دراسة الحالة")} <span aria-hidden="true">→</span></a>')
         if url:
             acts.append(f'<a href="{url}" target="_blank" rel="noopener">{t("Live", "مباشر")} <span aria-hidden="true">↗</span></a>')
         cards.append(f'''<li class="card reveal" data-cat="{cat}">
@@ -644,6 +696,14 @@ def page():
     rail = "".join(f'<li><a href="#{cid}" data-ch="{cid}"><span class="rn">{i:02d}</span><span class="rl">{t(en, ar)}</span></a></li>'
                    for i, (cid, en, ar) in enumerate(CHAPTERS))
     cases = "".join(render_case(i, c) for i, c in enumerate(CASES))
+    case_view = f'''<div class="case-view" id="case-view" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+  <div class="cv-bar">
+    <button class="cv-back" type="button" data-cv-close><span aria-hidden="true" class="flip">←</span> {t("All work", "كل الأعمال")}</button>
+    <p class="cv-title" id="cv-title">{t("Case study", "دراسة حالة")} <b class="cv-n">01</b> / {len(CASES):02d}</p>
+    <div class="cv-nav"><button type="button" data-cv-step="-1" aria-label="Previous case"><span class="flip" aria-hidden="true">←</span></button><button type="button" data-cv-step="1" aria-label="Next case"><span class="flip" aria-hidden="true">→</span></button></div>
+  </div>
+  <div class="cv-scroll">{cases}</div>
+</div>'''
     commit = [("Understand the context.", "افهم السياق."), ("Define the problem.", "حدّد المشكلة."), ("Choose the right direction.", "اختر الاتجاه الصحيح."), ("Build with purpose.", "ابنِ بغاية."), ("Deliver with clarity.", "سلّم بوضوح.")]
     commit_html = "".join(f'<li class="reveal"><span class="mf-num">{i + 1:02d}</span>{t(e, a)}</li>' for i, (e, a) in enumerate(commit))
     return f'''<!doctype html>
@@ -662,7 +722,7 @@ def page():
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#07071c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>(function(){{try{{var q=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('cc-profile-lang');var l=q==='ar'||q==='en'?q:(s||((navigator.language||'').slice(0,2)==='ar'?'ar':'en'));var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';h.dataset.lang=l;}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var q=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('cc-profile-lang');var l=q==='ar'||q==='en'?q:(s||((navigator.language||'').slice(0,2)==='ar'?'ar':'en'));var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';h.dataset.lang=l;h.classList.add('js');}}catch(e){{}}}})();</script>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/profile.css">
 </head>
@@ -673,12 +733,13 @@ def page():
   <a class="brand" href="/" aria-label="Code &amp; Canvas home">{LOGO}</a>
   <p class="topbar-title">{t("Company Profile &amp; Capabilities", "الملف التعريفي والقدرات")}</p>
   <div class="topbar-acts">
+    <a class="btn-ghost btn-work" href="#work">{t("Selected work", "أعمال مختارة")} <span class="btn-count">{len(CASES)}</span></a>
     <button class="btn-ghost" type="button" data-print>{t("Save as PDF", "حفظ PDF")}</button>
     <button class="lang" type="button" data-lang-toggle aria-label="Switch language"><span class="l-en" lang="ar">عربي</span><span class="l-ar" lang="en">English</span></button>
     <a class="btn-primary" href="#contact">{t("Start a project", "ابدأ مشروعًا")}</a>
   </div>
 </header>
-<nav class="rail" aria-label="Chapters"><ol>{rail}</ol></nav>
+<nav class="rail" id="rail" aria-label="Chapters"><ol>{rail}</ol></nav>
 
 <main id="main">
 <section class="chapter cover" id="cover" data-chapter>
@@ -693,9 +754,13 @@ def page():
       <li data-acc="pink">{t("Technology &amp; Automation", "التقنية والأتمتة")}</li>
       <li data-acc="gold">{t("Specialist Solutions", "الحلول المتخصصة")}</li>
     </ul>
+    <div class="cover-cta">
+      <a class="btn-primary btn-lg" href="#work">{t("See selected work", "شاهد أعمالنا المختارة")}</a>
+      <a class="btn-ghost btn-lg" href="#about">{t("Read the profile", "اقرأ الملف التعريفي")}</a>
+    </div>
     <div class="cover-foot">
       <p>{t("Saudi Arabia · Egypt · Middle East &amp; North Africa", "السعودية · مصر · الشرق الأوسط وشمال أفريقيا")}</p>
-      <a class="scroll-cue" href="#about">{t("Scroll, or use ← → / J K", "مرّر، أو استخدم ← → / J K")} <span aria-hidden="true">↓</span></a>
+      <a class="scroll-cue" href="#about">{t("Use ← → keys, swipe, or the chapter bar", "استخدم الأسهم ← → أو السحب أو شريط الفصول")}</a>
     </div>
   </div>
 </section>
@@ -765,7 +830,7 @@ def page():
 <section class="chapter work" id="work" data-chapter>
   {chapter_head("10", ("Selected work", "أعمال مختارة"), ("From strategy <em>to execution.</em>", "من الاستراتيجية <em>إلى التنفيذ.</em>"),
                 ("Each case shows why it was needed, how we approached it and what the work demonstrates. Statuses are real: live, pilot, internal or in build. No usage metrics are claimed; each case names the number it will be judged by.", "كل حالة توضح لماذا احتجناها وكيف تناولناها وماذا يثبت العمل. الحالات حقيقية: يعمل، تجريبي، داخلي، أو قيد البناء. لا نزعم أرقام استخدام؛ كل حالة تذكر الرقم الذي ستُقاس به."))}
-  {cases}
+  {render_case_cards()}
 </section>
 
 <section class="chapter" id="index" data-chapter>
@@ -808,7 +873,12 @@ def page():
 </section>
 </main>
 
-<div class="hud" aria-hidden="true"><span class="hud-n">00</span><span class="hud-of">/ {len(CHAPTERS) - 1:02d}</span></div>
+{case_view}
+<nav class="deck-nav" aria-label="Pages">
+  <button class="dn-btn" type="button" data-step="-1" aria-label="Previous page"><span class="flip" aria-hidden="true">←</span></button>
+  <button class="dn-mid" type="button" data-rail-toggle aria-expanded="false" aria-controls="rail"><span class="dn-n">00</span><span class="dn-of">/ {len(CHAPTERS) - 1:02d}</span><span class="dn-label"></span></button>
+  <button class="dn-btn dn-next" type="button" data-step="1" aria-label="Next page"><span class="dn-next-label">{t("Next", "التالي")}</span><span class="flip" aria-hidden="true">→</span></button>
+</nav>
 <dialog class="lightbox" aria-label="Enlarged screen"><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""></dialog>
 <script src="/assets/js/profile.js" defer></script>
 </body>

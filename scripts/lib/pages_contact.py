@@ -129,7 +129,8 @@ def build():
             <h3 data-ar="تواصل مباشر">Direct Contact</h3>
             <ul class="kv">
               <li><span data-ar="الهاتف · السعودية">Phone · KSA</span><a class="ltr" href="tel:+966539478399">+966 539 478 399</a></li>
-              <li><span data-ar="الهاتف · مصر">Phone · Egypt</span><a class="ltr" href="tel:+201092500454">+20 109 250 0454</a></li>
+              <li><span data-ar="مصطفى أبو العزم · مصر">Mustafa Aboalazm · Egypt</span><a class="ltr" href="tel:+201092500454">+20 109 250 0454</a></li>
+              <li><span data-ar="أحمد بدير · مصر">Ahmed Bedeer · Egypt</span><a class="ltr" href="tel:+201001850509">+20 100 185 0509</a></li>
               <li><span data-ar="البريد الإلكتروني">Email</span><a href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a></li>
             </ul>
             <div class="person__links" style="margin-top:auto">

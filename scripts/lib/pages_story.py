@@ -97,7 +97,7 @@ def build():
       <!-- ░░ Hero ░░ -->
       <section class="phero container phero--left" aria-labelledby="page-title">
         {crumbs([('Home', 'الرئيسية', '/'), ('About', 'من نحن', '/about/'), ('Our Story', 'قصتنا', None)])}
-        <span class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span><span data-ar="Code &amp; Canvas · تأسس 2024 · السعودية + مصر">Code &amp; Canvas · Est. 2024 · KSA + Egypt</span></span>
+        <span class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span><span data-ar="بدأ النشاط في 2024 وتأسست الشركة قانونيًا في سبتمبر 2026">Operating since 2024. Incorporated in September 2026.</span></span>
         <h1 class="phero__title" id="page-title" data-reveal style="--d:.08s"><span data-ar="خمس ممارسات. مؤسسان.">Five practices. Two founders.</span><br /><span class="grad-text" data-ar="قصة واحدة متصلة.">One continuous story.</span></h1>
         <p class="hero__lead" data-reveal style="--d:.16s" data-ar-html="لم نبدأ بقائمة خدمات. بدأنا بقناعة — أن &lt;strong&gt;تطوير الأعمال، حين يُمارَس كما ينبغي، يحتاج مهندسًا وفنانًا معًا.&lt;/strong&gt; الفصول أدناه ليست محفظة مخرجات، بل سجل لكيف نفكر وما نلتزم به.">We did not start with a service menu. We started from one conviction — that <strong>business development, done properly, needs both an architect and an artist.</strong> The chapters below are not a portfolio; they are the record of how we think and what we hold ourselves to.</p>
         <div class="hero__ctas" data-reveal style="--d:.24s">{btn('Meet the founders', 'تعرّف على المؤسسين', '/team/', 'primary', 'arrow')}{btn('See the methodology', 'استعرض المنهجية', '/methodology/', 'glass')}</div>
@@ -105,7 +105,7 @@ def build():
 
       <!-- ░░ At a glance ░░ -->
       <section class="section container section--tight" aria-label="The studio at a glance" data-ar-label="الاستوديو في أرقام">
-        {facts([('Founded', 'التأسيس', '2024', True),
+        {facts([('Operating since', 'بداية النشاط', '2024', True),
                 ('Founders delivering the work', 'مؤسسان ينفّذان العمل', '2', True),
                 ('Practices', 'ممارسات', '5', True),
                 ('Productized services', 'خدمة مُنتجة', '23', True),

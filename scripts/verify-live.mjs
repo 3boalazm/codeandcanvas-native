@@ -25,6 +25,8 @@ const AS_JSON = process.argv.includes('--json');
 const ROUTES = [
   ['/', ['Code & Canvas', 'og:image']],
   ['/ar/', ['Code & Canvas', 'dir="rtl"']],
+  ['/products/', ['id="ohda"', 'id="rifq"', 'id="istirdad"']],
+  ['/ar/products/', ['منتجاتنا', 'dir="rtl"', 'id="istirdad"']],
   ['/services/', ['Services', 'og:image']],
   ['/case-studies/', ['Case', 'og:image']],
   ['/contact/', ['Contact', 'name="consent"']],

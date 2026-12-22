@@ -132,6 +132,7 @@ def build():
               <li><span data-ar="مصطفى أبو العزم · مصر">Mustafa Aboalazm · Egypt</span><a class="ltr" href="tel:+201092500454">+20 109 250 0454</a></li>
               <li><span data-ar="أحمد بدير · مصر">Ahmed Bedeer · Egypt</span><a class="ltr" href="tel:+201001850509">+20 100 185 0509</a></li>
               <li><span data-ar="البريد الإلكتروني">Email</span><a href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a></li>
+              <li><span data-ar="البريد الإلكتروني">Email</span><a href="mailto:admin@codeandcanvas.net">admin@codeandcanvas.net</a></li>
             </ul>
             <div class="person__links" style="margin-top:auto">
               <a href="https://ahmed-bedeer.vercel.app/" target="_blank" rel="noopener" title="Ahmed's Portfolio">{icon('link')}<span data-ar="أعمال أحمد">Ahmed · Portfolio</span></a>

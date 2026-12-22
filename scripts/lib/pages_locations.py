@@ -14,9 +14,13 @@ MEDIA = '/assets/media/'
 
 def local(x):
     needs = ''.join(f'''<article class="case-step" data-reveal style="--d:{i * .06:.2f}s"><span>0{i + 1}</span><h3 data-ar="{esc(a[0])}">{esc(e[0])}</h3><p data-ar="{esc(a[1])}">{esc(e[1])}</p></article>''' for i, (e, a) in enumerate(zip(x['needs'], x['needs_ar'])))
+    # Optional second line for a market, listed under the first one.
+    phone2 = f'''
+            <li><span data-ar="الهاتف">Phone</span><b><a class="ltr" href="tel:{esc(x['phone2'].replace(' ', ''))}">{esc(x['phone2'])}</a></b></li>''' if x.get('phone2') else ''
     ld_local = {'@type': 'ProfessionalService', '@id': f'{SITE}/{x["slug"]}/#business',
                 'name': 'Code & Canvas — ' + x['city'], 'url': f'{SITE}/{x["slug"]}/',
-                'image': f'{SITE}{MEDIA}{x["media"]}.webp', 'telephone': x['phone'], 'email': 'info@codeandcanvas.net',
+                'image': f'{SITE}{MEDIA}{x["media"]}.webp', 'telephone': [x['phone'], x['phone2']] if x.get('phone2') else x['phone'],
+                'email': ['info@codeandcanvas.net', 'admin@codeandcanvas.net'],
                 'priceRange': 'Indicative ranges published in the service catalogue',
                 'address': {'@type': 'PostalAddress', 'addressLocality': x['city'].split(' · ')[0], 'addressCountry': x['country']},
                 'areaServed': x['city'], 'parentOrganization': {'@id': ORG_ID},
@@ -65,8 +69,9 @@ def local(x):
         <div class="book-shell">
           <ul class="local-nap" data-reveal>
             <li><span data-ar="الموقع">Location</span><b data-ar="{esc(x['city_ar'])}">{esc(x['city'])}</b></li>
-            <li><span data-ar="الهاتف">Phone</span><b><a class="ltr" href="tel:{esc(x['phone'].replace(' ', ''))}">{esc(x['phone'])}</a></b></li>
+            <li><span data-ar="الهاتف">Phone</span><b><a class="ltr" href="tel:{esc(x['phone'].replace(' ', ''))}">{esc(x['phone'])}</a></b></li>{phone2}
             <li><span data-ar="البريد">Email</span><b><a class="ltr" href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a></b></li>
+            <li><span data-ar="البريد">Email</span><b><a class="ltr" href="mailto:admin@codeandcanvas.net">admin@codeandcanvas.net</a></b></li>
             <li><span data-ar="واتساب">WhatsApp</span><b><a class="ltr" href="https://wa.me/966539478399" target="_blank" rel="noopener">+966 53 947 8399</a></b></li>
             <li><span data-ar="ساعات العمل">Office hours</span><b class="ltr" data-ar="{esc(x['hours_ar'])}">{esc(x['hours'])}</b></li>
             <li><span data-ar="اللغات">Languages</span><b data-ar="العربية · الإنجليزية">Arabic · English</b></li>

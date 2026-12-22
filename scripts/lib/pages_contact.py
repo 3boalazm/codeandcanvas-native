@@ -146,12 +146,12 @@ def build():
             <h3 data-ar="مواقعنا">Our Locations</h3>
             <ul class="kv">
               <li><span data-ar="مكتب السعودية">KSA Office</span><b data-ar="المروج، الرياض · الخبر · السعودية">Al Murouj, Riyadh · Al Khobar · KSA</b></li>
-              <li><span data-ar="مكتب مصر">Egypt Office</span><b data-ar="مدينة العبور · القاهرة · مصر">Al Obour City · Cairo · Egypt</b></li>
+              <li><span data-ar="مكتب مصر">Egypt Office</span><b data-ar="٤ عمارات العبور، صلاح سالم، شقة ٥، مكتب بي ١، مصر الجديدة، القاهرة، مصر">4 Obour Buildings, Salah Salem St., Apt 5, Office B1, Heliopolis, Cairo, Egypt</b></li>
             </ul>
             <div class="contact-maps">
               <a href="https://www.google.com/maps/search/?api=1&amp;query=Al+Murouj,+Riyadh,+Saudi+Arabia" target="_blank" rel="noopener"><span data-ar="الرياض على الخريطة">Riyadh on Google Maps</span><i class="flip" data-icon="arrowUpRight"></i></a>
               <a href="https://www.google.com/maps/search/?api=1&amp;query=Al+Khobar,+Saudi+Arabia" target="_blank" rel="noopener"><span data-ar="الخبر على الخريطة">Al Khobar on Google Maps</span><i class="flip" data-icon="arrowUpRight"></i></a>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Al+Obour+City,+Cairo,+Egypt" target="_blank" rel="noopener"><span data-ar="العبور على الخريطة">Al Obour on Google Maps</span><i class="flip" data-icon="arrowUpRight"></i></a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Obour+Buildings,+Salah+Salem,+Heliopolis,+Cairo,+Egypt" target="_blank" rel="noopener"><span data-ar="مصر الجديدة على الخريطة">Heliopolis on Google Maps</span><i class="flip" data-icon="arrowUpRight"></i></a>
             </div>
             <figure class="art art--wide art--map" data-slot="contact/map" style="margin-top:auto;aspect-ratio:16/7">
               <img src="/assets/media/art-contact-arc.webp" srcset="/assets/media/art-contact-arc-sm.webp 780w, /assets/media/art-contact-arc.webp 1600w" sizes="(max-width: 720px) 92vw, 420px" width="1600" height="900" loading="lazy" decoding="async" alt="Abstract illustrative arc connecting Riyadh, Al Khobar and Cairo — not a map or a client photo" data-ar-alt="قوس توضيحي تجريدي يربط الرياض والخبر والقاهرة — ليس خريطة ولا صورة عميل" />

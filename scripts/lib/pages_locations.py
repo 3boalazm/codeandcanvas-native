@@ -2,8 +2,8 @@
 """Local-market landing pages (KSA / Egypt), a Resources hub that separates
 digital products from the main studio journey, and the public claims register.
 
-Local pages publish only the contact details already present on the site — no
-invented street address, no fake map pin, no unapproved branch. A Google
+Local pages publish only contact details the owner has confirmed (the Egypt
+office address since 2026-12-22) — no invented street address, no fake map pin, no unapproved branch. A Google
 Business Profile link is deliberately omitted until the owner confirms it.
 """
 from h import esc, icon, crumbs, closing, btn, page, sec_head, facts, ORG_ID, SITE, media_img
@@ -17,12 +17,19 @@ def local(x):
     # Optional second line for a market, listed under the first one.
     phone2 = f'''
             <li><span data-ar="الهاتف">Phone</span><b><a class="ltr" href="tel:{esc(x['phone2'].replace(' ', ''))}">{esc(x['phone2'])}</a></b></li>''' if x.get('phone2') else ''
+    # Street address: only for a market whose owner has confirmed one.
+    street = f'''
+            <li><span data-ar="العنوان">Address</span><b data-ar="{esc(x['street_ar'])}">{esc(x['street'])}</b></li>''' if x.get('street') else ''
+    note_en, note_ar = (('Artwork is illustrative. The office address and contact details are listed below.',
+                         'العمل الفني توضيحي. عنوان المكتب وبيانات التواصل مذكورة أدناه.') if x.get('street') else
+                        ('No street address, map pin or business profile is published before owner approval. The contact details below are the ones already published on this site.',
+                         'لا ننشر عنوان شارع أو خريطة أو ملف أعمال محلي قبل اعتماد المالك. بيانات الاتصال أدناه هي البيانات المنشورة فعلًا على الموقع.'))
     ld_local = {'@type': 'ProfessionalService', '@id': f'{SITE}/{x["slug"]}/#business',
                 'name': 'Code & Canvas — ' + x['city'], 'url': f'{SITE}/{x["slug"]}/',
                 'image': f'{SITE}{MEDIA}{x["media"]}.webp', 'telephone': [x['phone'], x['phone2']] if x.get('phone2') else x['phone'],
                 'email': ['info@codeandcanvas.net', 'admin@codeandcanvas.net'],
                 'priceRange': 'Indicative ranges published in the service catalogue',
-                'address': {'@type': 'PostalAddress', 'addressLocality': x['city'].split(' · ')[0], 'addressCountry': x['country']},
+                'address': {'@type': 'PostalAddress', **x.get('postal', {'addressLocality': x['city'].split(' · ')[0]}), 'addressCountry': x['country']},
                 'areaServed': x['city'], 'parentOrganization': {'@id': ORG_ID},
                 'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], 'opens': '09:00', 'closes': '17:00'}]}
     city_closing_title = ('<span data-ar="مشروعك في">Your project in</span> '
@@ -41,7 +48,7 @@ def local(x):
           {media_img(x['media'], 'Abstract illustrative artwork for ' + x['city'], 'عمل فني تجريدي توضيحي — ' + x['city_ar'], sizes='(max-width: 720px) 92vw, 1200px', eager=True, fetchpriority='high')}
           <figcaption><span data-ar="{esc(x['city_ar'])}">{esc(x['city'])}</span><span class="live-figure__disclaimer" data-ar="عمل توضيحي مجرّد، ليس صورة مقر">ABSTRACT ILLUSTRATION · NOT AN OFFICE PHOTO</span></figcaption>
         </figure>
-        <p class="live-media-note" data-ar="لا ننشر عنوان شارع أو خريطة أو ملف أعمال محلي قبل اعتماد المالك. بيانات الاتصال أدناه هي البيانات المنشورة فعلًا على الموقع.">No street address, map pin or business profile is published before owner approval. The contact details below are the ones already published on this site.</p>
+        <p class="live-media-note" data-ar="{esc(note_ar)}">{esc(note_en)}</p>
       </section>
 
       <section class="section container section--flush-top" id="context" aria-labelledby="ctx-title">
@@ -68,7 +75,7 @@ def local(x):
                   'رقم الهاتف والبريد وساعات العمل نفسها تظهر في كل صفحات الموقع.')}
         <div class="book-shell">
           <ul class="local-nap" data-reveal>
-            <li><span data-ar="الموقع">Location</span><b data-ar="{esc(x['city_ar'])}">{esc(x['city'])}</b></li>
+            <li><span data-ar="الموقع">Location</span><b data-ar="{esc(x['city_ar'])}">{esc(x['city'])}</b></li>{street}
             <li><span data-ar="الهاتف">Phone</span><b><a class="ltr" href="tel:{esc(x['phone'].replace(' ', ''))}">{esc(x['phone'])}</a></b></li>{phone2}
             <li><span data-ar="البريد">Email</span><b><a class="ltr" href="mailto:info@codeandcanvas.net">info@codeandcanvas.net</a></b></li>
             <li><span data-ar="البريد">Email</span><b><a class="ltr" href="mailto:admin@codeandcanvas.net">admin@codeandcanvas.net</a></b></li>

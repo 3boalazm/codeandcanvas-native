@@ -157,7 +157,7 @@ def build():
         inventory_card('03', len(CASE_STUDIES), 'Project case studies', 'دراسات حالة مشاريع', 'Each page states its source and evidence limit.', 'كل صفحة توضّح مصدرها وحدود إثباتها.'),
         inventory_card('04', len(FOUNDER_WORK), 'Founder archive entries', 'مدخلات أرشيف المؤسس', 'Published projects with links back to their sources.', 'مشروعات منشورة مع روابط إلى مصادرها.'),
         inventory_card('05', 2, 'Founders', 'مؤسسان', 'One brief, two owners, no account layer.', 'موجز واحد، مالكان، بلا فريق حساب وسيط.'),
-        inventory_card('06', 2, 'Local market pages', 'صفحتا سوق محلي', 'Al Khobar, KSA · Al Obour, Egypt.', 'الخبر، السعودية · العبور، مصر.'),
+        inventory_card('06', 2, 'Local market pages', 'صفحتا سوق محلي', 'Al Khobar, KSA · Cairo, Egypt.', 'الخبر، السعودية · القاهرة، مصر.'),
     ]
 
     slits = [

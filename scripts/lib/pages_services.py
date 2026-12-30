@@ -132,7 +132,7 @@ def build():
           {chal('CC-01', 'LAUNCH', 'إطلاق متكامل', 'We’re launching and need both', 'نُطلق منتجًا ونحتاج الاثنين معًا',
                 ['Brand, site and product in parallel', 'Two vendors, one deadline', 'No one accountable for the whole'],
                 ['العلامة والموقع والمنتج بالتوازي', 'مورّدان وموعد واحد', 'لا أحد مسؤول عن الصورة الكاملة'],
-                'From $1,500 · 6–8 weeks', 'من ⁦$1,500⁩ · ⁦6–8⁩ أسابيع', delay=0.15)}
+                '$3,500 – $7,000+ · 6–8 weeks', '⁦$3,500 – $7,000+⁩ · ⁦6–8⁩ أسابيع', delay=0.15)}
         </div>
       </section>
 

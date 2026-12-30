@@ -70,7 +70,7 @@ test('/work/ case cards become a keyboard-reachable CSS snap rail on phones', as
   });
   expect(rail.display).toBe('flex');
   expect(rail.snap).toContain('mandatory');
-  expect(rail.cards).toBe(15);
+  expect(rail.cards).toBe(12);
   expect(rail.role).toBe('region');
   expect(rail.label).toBeTruthy();
   expect(rail.tabindex).toBe('0');

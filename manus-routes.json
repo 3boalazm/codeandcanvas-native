@@ -28,7 +28,7 @@
   },
   {
    "path": "/work/",
-   "title": "Creative Work — Brand, Packaging, Product & Web · Code & Canvas"
+   "title": "Our Work: Stores, ERP, Health & Learning Platforms · Code & Canvas"
   },
   {
    "path": "/work/bilingual-brand-system/",
@@ -47,16 +47,44 @@
    "title": "Before / after: a site that earns the call — Concept Study · Code & Canvas"
   },
   {
+   "path": "/work/nile-pharma-food/",
+   "title": "Nile Pharma Food case study: Storefront, app & admin · Code & Canvas"
+  },
+  {
+   "path": "/work/nile-pharma-erp/",
+   "title": "Nile Pharma ERP case study: Enterprise resource planning · Code & Canvas"
+  },
+  {
+   "path": "/work/ummah-academy/",
+   "title": "Ummah Academy case study: Website & academy portal · Code & Canvas"
+  },
+  {
+   "path": "/work/hlos/",
+   "title": "HLOS case study: Healthcare IT · Code & Canvas"
+  },
+  {
+   "path": "/work/istirdad/",
+   "title": "Istirdad case study: Revenue cycle · Code & Canvas"
+  },
+  {
+   "path": "/work/nasaq-pmo/",
+   "title": "Nasaq PMO case study: Strategy execution · Code & Canvas"
+  },
+  {
+   "path": "/work/physio-platform/",
+   "title": "Physio Platform case study: Enterprise architecture · Code & Canvas"
+  },
+  {
+   "path": "/work/rawnaq/",
+   "title": "Rawnaq case study: Audio restoration · Code & Canvas"
+  },
+  {
    "path": "/work/maqloop/",
    "title": "MAQLOOB — Detailed Project Case Study · Code & Canvas"
   },
   {
    "path": "/work/packbox-studio/",
    "title": "PackBox Studio — Detailed Project Case Study · Code & Canvas"
-  },
-  {
-   "path": "/work/ummah-academy/",
-   "title": "Ummah Academy — Detailed Project Case Study · Code & Canvas"
   },
   {
    "path": "/work/zad/",
@@ -97,10 +125,6 @@
   {
    "path": "/work/continuum/",
    "title": "Continuum — Detailed Project Case Study · Code & Canvas"
-  },
-  {
-   "path": "/work/nile-pharma-food/",
-   "title": "Nile Pharma Food — Detailed Project Case Study · Code & Canvas"
   },
   {
    "path": "/work/evolve-system/",
@@ -339,7 +363,7 @@
   },
   {
    "path": "/ar/work/",
-   "title": "الأعمال الإبداعية — العلامة والتغليف والمنتج والويب · Code & Canvas",
+   "title": "أعمالنا: متاجر وأنظمة ERP ومنصات صحية وتعليمية · Code & Canvas",
    "lang": "ar"
   },
   {
@@ -363,6 +387,46 @@
    "lang": "ar"
   },
   {
+   "path": "/ar/work/nile-pharma-food/",
+   "title": "دراسة حالة نايل فارما فود: متجر وتطبيق ولوحة إدارة · Code & Canvas",
+   "lang": "ar"
+  },
+  {
+   "path": "/ar/work/nile-pharma-erp/",
+   "title": "دراسة حالة نايل فارما ERP: تخطيط موارد المؤسسة · Code & Canvas",
+   "lang": "ar"
+  },
+  {
+   "path": "/ar/work/ummah-academy/",
+   "title": "دراسة حالة أكاديمية الأمة: موقع وبوابة إدارة الأكاديمية · Code & Canvas",
+   "lang": "ar"
+  },
+  {
+   "path": "/ar/work/hlos/",
+   "title": "دراسة حالة HLOS: تقنية المعلومات الصحية · Code & Canvas",
+   "lang": "ar"
+  },
+  {
+   "path": "/ar/work/istirdad/",
+   "title": "دراسة حالة استرداد: دورة الإيرادات · Code & Canvas",
+   "lang": "ar"
+  },
+  {
+   "path": "/ar/work/nasaq-pmo/",
+   "title": "دراسة حالة نسق PMO: تنفيذ الاستراتيجية · Code & Canvas",
+   "lang": "ar"
+  },
+  {
+   "path": "/ar/work/physio-platform/",
+   "title": "دراسة حالة منصة العلاج الطبيعي: المعمارية المؤسسية · Code & Canvas",
+   "lang": "ar"
+  },
+  {
+   "path": "/ar/work/rawnaq/",
+   "title": "دراسة حالة رونق: ترميم صوتي · Code & Canvas",
+   "lang": "ar"
+  },
+  {
    "path": "/ar/work/maqloop/",
    "title": "مقلوب — دراسة حالة تفصيلية للمشروع · Code & Canvas",
    "lang": "ar"
@@ -370,11 +434,6 @@
   {
    "path": "/ar/work/packbox-studio/",
    "title": "PackBox Studio — دراسة حالة تفصيلية للمشروع · Code & Canvas",
-   "lang": "ar"
-  },
-  {
-   "path": "/ar/work/ummah-academy/",
-   "title": "أكاديمية الأمّة — دراسة حالة تفصيلية للمشروع · Code & Canvas",
    "lang": "ar"
   },
   {
@@ -425,11 +484,6 @@
   {
    "path": "/ar/work/continuum/",
    "title": "Continuum — دراسة حالة تفصيلية للمشروع · Code & Canvas",
-   "lang": "ar"
-  },
-  {
-   "path": "/ar/work/nile-pharma-food/",
-   "title": "نايل فارما فود — دراسة حالة تفصيلية للمشروع · Code & Canvas",
    "lang": "ar"
   },
   {

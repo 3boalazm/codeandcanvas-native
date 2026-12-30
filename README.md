@@ -7,7 +7,7 @@ A standalone, bilingual (English / Arabic, LTR / RTL) Code & Canvas site: semant
 | Route | What it is |
 | --- | --- |
 | `/` | Value-first homepage: positioning, selected work, four pillars, trust strip (`/claims/`), markets and content funnel |
-| `/work/` · `/work/<slug>/` | Visual portfolio hub + 4 **labelled concept studies** (brand system, packaging, product UI, web experience) with an evidence gate |
+| `/work/` · `/work/<slug>/` | Portfolio hub: 8 selected products with real screens (`scripts/lib/data_selected_work.py`, shared with `/profile/`), founder projects, the 25-entry archive and 4 **labelled concept studies** |
 | `/case-studies/` | The three documented shipped systems (unchanged evidence caveats) |
 | `/services/` · 7 `/services/<slug>/` | 23-service catalogue, four positioning pillars, plus standalone landings with `Service` + `FAQPage` JSON-LD |
 | `/technology-services/` · `/creative-services/` · `/healthcare/` · `/methodology/` · `/pricing-faq/` | Existing track, methodology and pricing pages |

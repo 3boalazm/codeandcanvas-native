@@ -13,5 +13,11 @@
   {"slug": "oltre-collective", "line1": "OLTRE Collective", "line2": "Editorial streetwear.", "palette": "brand"},
   {"slug": "continuum", "line1": "Continuum", "line2": "Capture. Resume.", "palette": "product"},
   {"slug": "nile-pharma-food", "line1": "Nile Pharma Food", "line2": "Information first.", "palette": "health"},
-  {"slug": "evolve-system", "line1": "Evolve System", "line2": "Source pending.", "palette": "studio"}
+  {"slug": "evolve-system", "line1": "Evolve System", "line2": "Source pending.", "palette": "studio"},
+  {"slug": "nile-pharma-erp", "line1": "Nile Pharma ERP", "line2": "Order to collection.", "palette": "tech"},
+  {"slug": "hlos", "line1": "HLOS", "line2": "Health IT, learned in Arabic.", "palette": "health"},
+  {"slug": "istirdad", "line1": "Istirdad", "line2": "Rejected claims, next action.", "palette": "health"},
+  {"slug": "nasaq-pmo", "line1": "Nasaq PMO", "line2": "Goals, projects, decisions.", "palette": "product"},
+  {"slug": "physio-platform", "line1": "Physio Platform", "line2": "Architecture first.", "palette": "health"},
+  {"slug": "rawnaq", "line1": "Rawnaq", "line2": "Old recitations, restored.", "palette": "studio"}
 ]

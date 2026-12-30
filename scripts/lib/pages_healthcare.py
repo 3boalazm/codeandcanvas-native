@@ -33,8 +33,8 @@ PATH = [
 CONTEXT = [
     ('CBAHI', 'Saudi central board for accreditation of healthcare institutions — the accreditation body clinic and hospital work is measured against in KSA.',
      'المركز السعودي لاعتماد المنشآت الصحية — الجهة التي يُقاس عليها عمل العيادات والمستشفيات في السعودية.'),
-    ('NORA', 'The national health information exchange architecture — the interoperability frame KSA healthcare integrations are expected to follow.',
-     'عمارة التبادل الوطني للمعلومات الصحية — الإطار الذي يُتوقع أن تتبعه التكاملات الصحية في السعودية.'),
+    ('NORA', 'The National Overall Reference Architecture: the enterprise architecture methodology for Saudi government entities, overseen by the Digital Government Authority. It is relevant when the health provider is a public entity.',
+     'منهجية البنية المؤسسية الوطنية للجهات الحكومية السعودية، بإشراف هيئة الحكومة الرقمية. تهمّ هنا حين تكون المنشأة الصحية جهة حكومية.'),
     ('HL7 · FHIR · DICOM', 'The standards used to move clinical data between HIS, LIS, RIS/PACS and portals without rebuilding them every time.',
      'المعايير المستخدمة لنقل البيانات السريرية بين أنظمة HIS و LIS و RIS/PACS والبوابات دون إعادة بنائها كل مرة.'),
     ('ETA e-invoice (EG)', 'Egyptian tax authority e-invoicing requirements, relevant to clinic billing and pharmacy workflows in Egypt.',

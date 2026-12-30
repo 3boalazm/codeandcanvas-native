@@ -55,7 +55,7 @@ Admin routes require `Authorization: Bearer $CC_ADMIN_TOKEN`. The built-in `cc-l
 
 - No lead is created without a truthy `consent` field; the browser shows a checkbox beside each form.
 - `Do Not Track` / `Global Privacy Control` suppress measurement entirely.
-- Only nine event names are accepted; form values, emails and URL query strings are never sent to `/api/events`.
+- Event names must match `[a-z0-9_.-]+` and only the property keys in `EVENT_KEYS` are stored; form values, emails and URL query strings are never sent to `/api/events`.
 - GA4 / GTM / Clarity IDs are empty by default and load only with an approved ID **and** granted consent.
 - If the API is unreachable, the UI says the request **was not sent** and offers WhatsApp/email drafts. A click is never reported as a submitted lead or a confirmed booking.
 - No account, payment, entitlement, receipt or purchase is implied anywhere in the flow.

@@ -64,7 +64,7 @@ A confirmed booking returns `201 {"accepted":true,"id":"book-…","leadId":"lead
 
 ## 5. Lead Desk / admin API
 
-All admin routes require `Authorization: Bearer <CC_ADMIN_TOKEN>`, header `x-cc-token` or `?token=…`; missing/incorrect values return 401.
+All admin routes require `Authorization: Bearer <CC_ADMIN_TOKEN>` or header `x-cc-token`; missing/incorrect values return 401, and ten failures in ten minutes return 429. A token in the URL is not accepted. With `NODE_ENV=production` and no `CC_ADMIN_TOKEN` the admin routes stay closed. Set `CC_TRUST_PROXY=1` only when a reverse proxy sets `X-Forwarded-For`.
 
 | Route | Method | Result |
 | --- | --- | --- |

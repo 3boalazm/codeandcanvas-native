@@ -20,6 +20,8 @@
     "gate:art": "npm run art && npm run generate && npm run check",
     "verify:live": "node scripts/verify-live.mjs",
     "verify:api": "node scripts/smoke-api.mjs",
+    "verify:admin": "node scripts/smoke-admin.mjs",
+    "demo:admin": "node scripts/smoke-admin.mjs --demo",
     "audit:content": "node scripts/audit-content.mjs",
     "check:phase3": "node scripts/check-phase3.mjs",
     "check:phase4": "node scripts/check-phase4.mjs",

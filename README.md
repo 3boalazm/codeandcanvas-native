@@ -21,6 +21,7 @@ A standalone, bilingual (English / Arabic, LTR / RTL) Code & Canvas site: semant
 | `/erp/` · `/clinic-review/` | CanvasOne ERP proposal and the standalone Arabic clinic intake review |
 | `/privacy-policy/` · `/terms-of-use/` · `/cookie-policy/` · `/404.html` | November 2026 v2.0 policies describing the real API and consent flow |
 | `/crm/` | Token-gated, `noindex` Lead Desk: `New · Qualified · Proposal · Won · Lost` |
+| `/admin/` | Studio admin (`noindex`, needs an account): leads, projects, clients, services, content plan. See `docs/ADMIN.md` |
 | `/books/` · `/login/` · `/register/` · `/account/` · `/cart/` · `/checkout/` · `/thank-you/` | Legacy screens kept out of the main journey, noindex, with visible "unavailable" notices and no fake auth/payment/entitlement |
 
 Every route above has a real Arabic twin under `/ar/…` (and `/ar/erp/`), generated from the same source at build time — not a JavaScript translation shell.

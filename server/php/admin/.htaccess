@@ -1,0 +1,13 @@
+# Only index.php is reachable over HTTP. Everything else in this folder is internal.
+# (One rule with a negative lookahead, so it doesn't depend on how Apache/LiteSpeed merge
+# <Files> and <FilesMatch> sections.)
+Options -Indexes
+<FilesMatch "^(?!index\.php$).*\.(php|sql|json|md|log|sample)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+  </IfModule>
+</FilesMatch>

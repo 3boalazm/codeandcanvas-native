@@ -29,7 +29,7 @@ static bilingual site — no framework, no native binary, no app-store listing.
 
 - **HTML navigation → network-first.** While online, content is *always* fetched fresh; a copy is stored. A newly generated page is therefore visible immediately — no stale content is ever served from cache when the network works.
 - **`/assets/**`, manifest and icons → stale-while-revalidate.** Instant from cache, refreshed in the background.
-- **Never intercepted:** `/api/*`, `/crm/*`, `/_vercel/*`, `/build-info.json`, `/sw.js`, non-GET and cross-origin requests. Forms, consented analytics, booking and the lead pipeline always hit the network. **Nothing is cached from a form submission.**
+- **Never intercepted:** `/api/*`, `/crm/*`, `/admin/*`, `/admin-api/*`, `/_vercel/*`, `/build-info.json`, `/sw.js`, non-GET and cross-origin requests. Forms, consented analytics, booking and the lead pipeline always hit the network. **Nothing is cached from a form submission.**
 - **Offline:** a visited page is served from the pages cache; an unvisited one shows `offline.html`. The install precache is deliberately tiny (~12 small files, added with `Promise.allSettled`, so one missing asset cannot break installation).
 - No `clients.claim()` and no `skipWaiting()`: an already-open tab is never taken over by a newly activated worker.
 - Bump `VERSION` in `sw.js` when the cache policy or precache list changes; `activate` deletes every cache from older versions.

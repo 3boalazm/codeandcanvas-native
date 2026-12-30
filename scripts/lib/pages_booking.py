@@ -26,18 +26,10 @@ def build():
     body = f'''
       <section class="phero container phero--left" aria-labelledby="page-title">
         {crumbs([('Home', 'الرئيسية', '/'), ('Contact', 'تواصل معنا', '/contact/'), ('Book a call', 'احجز مكالمة', None)])}
-        <span class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span><span data-ar="حجز حقيقي · 30 دقيقة · عن بُعد">REAL BOOKING · 30 MIN · REMOTE</span></span>
+        <span class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span><span data-ar="مكالمة مجانية · 30 دقيقة · عن بُعد">FREE CALL · 30 MIN · REMOTE</span></span>
         <h1 class="phero__title" id="page-title" data-reveal style="--d:.08s"><span data-ar="30 دقيقة،">30 minutes,</span><br /><span class="grad-text" data-ar="وقرار واحد واضح.">one clear decision.</span></h1>
-        <p class="hero__lead" data-reveal style="--d:.16s" data-ar="اختر التخصص، ثم موعدًا من ساعات العمل المعلنة، ثم اترك بياناتك. تُسجَّل المكالمة فعليًا، ويُنشأ سجل عميل، وتحصل على تأكيد وملف دعوة تقويم — لا مجرد رابط واتساب.">Choose a specialty, pick a slot inside our published office hours, then leave your details. The call is actually recorded, a CRM lead is created, and you get a confirmation plus a calendar invite — not just a WhatsApp link.</p>
+        <p class="hero__lead" data-reveal style="--d:.16s" data-ar="اختر الموضوع وموعدًا يناسبك. تتحدث مع أحد المؤسسين، بالعربية أو الإنجليزية، وتخرج بخطوة تالية واضحة.">Choose a topic and a time that suits you. You speak with a founder, in Arabic or English, and leave with a clear next step.</p>
         <div class="hero__ctas" data-reveal style="--d:.24s">{btn('Go to the scheduler', 'اذهب إلى جدول المواعيد', '#scheduler', 'primary', 'arrowDown')}{btn('Prefer a message?', 'تفضّل رسالة؟', '/contact/#message', 'glass', 'mail')}</div>
-      </section>
-
-      <section class="section container section--tight" aria-label="SPECIALTY · SLOT · CONFIRMATION" data-ar-label="التخصص · الموعد · التأكيد">
-        <figure class="live-figure live-figure--wide live-figure--plate" data-reveal>
-          {media_img('art-book-steps', 'Abstract illustrative plate of three settled steps toward one call — not a product screenshot', 'لوحة توضيحية تجريدية لثلاث خطوات منتهية نحو مكالمة واحدة — ليست لقطة منتج', sizes='(max-width: 720px) 92vw, 1200px')}
-          <figcaption><span data-ar="التخصص · الموعد · التأكيد">SPECIALTY · SLOT · CONFIRMATION</span><span class="live-figure__disclaimer" data-ar="عمل توضيحي للاستوديو، وليس صورة أشخاص أو عمل عميل">ILLUSTRATIVE STUDIO ARTWORK · NOT A PEOPLE OR CLIENT PHOTO</span></figcaption>
-        </figure>
-        <p class="live-media-note" data-ar="عمل فني توضيحي: يصف خطوات الحجز الثلاث وليس لقطة من جدول المواعيد ولا إثبات حجز.">Illustrative artwork: it describes the three booking steps and is not a screenshot of the scheduler or evidence of a booked call.</p>
       </section>
 
       <section class="section container section--flush-top" id="scheduler" aria-labelledby="sched-title">
@@ -100,7 +92,7 @@ def build():
                 <a class="btn btn--primary" id="b-ics" href="#"><span data-ar="أضف إلى التقويم (.ics)">Add to calendar (.ics)</span><i class="flip" data-icon="calendar"></i></a>
                 <a class="btn btn--glass" href="/contact/"><span data-ar="أضف تفاصيل المشروع">Add project details</span></a>
               </div>
-              <p class="book-status" data-ar="سُجّل الحجز في نظام العملاء لدينا. ملف التقويم يتضمن الموعد والتخصص والمرجع. أي إشعار بريدي يعتمد على مزوّد معتمد من جانب الخادم؛ إن لم يصلك بريد، احتفظ برقم المرجع أو راسلنا.">Your booking is recorded in our lead system. The calendar file carries the time, specialty and reference. Email notification depends on an approved server-side provider; if you receive no email, keep the reference or contact us directly.</p>
+              <p class="book-status" data-ar="سُجّل حجزك. ملف التقويم يتضمن الموعد والتخصص والمرجع. إن لم يصلك بريد منا، احتفظ برقم المرجع أو راسلنا.">Your booking is recorded. The calendar file carries the time, specialty and reference. If you receive no email from us, keep the reference or contact us directly.</p>
             </div>
           </div>
 
@@ -134,14 +126,20 @@ def build():
       </section>
 
       <section class="section container section--flush-top" id="how" aria-labelledby="how-title">
-        {sec_head('01', 'WHAT HAPPENS NEXT', 'ماذا يحدث بعد الحجز', '<span id="how-title" data-ar="من الطلب إلى سجل العميل.">From request to lead record.</span>',
-                  'The pipeline is explicit: validation, spam protection, consent, a durable record, a notification and a stage in the CRM.',
-                  'المسار معلن: تحقّق، وحماية من الرسائل المزعجة، وموافقة، وسجل دائم، وإشعار، ومرحلة في نظام العملاء.')}
+        {sec_head('01', 'THE CALL', 'المكالمة', '<span id="how-title" data-ar="ماذا يحدث في الثلاثين دقيقة.">What happens in the 30 minutes.</span>', '', '')}
         <div class="case-steps">
-          <article class="case-step" data-reveal><span>01 · VALIDATE</span><h3 data-ar="التحقّق">Validation</h3><p data-ar="التحقّق من الحقول والبريد والموعد وساعات العمل والموافقة، مع تحديد معدل الطلبات ومصيدة سبام.">Fields, email, slot, office hours and consent are checked, with rate limiting and a spam honeypot.</p></article>
-          <article class="case-step" data-reveal style="--d:.06s"><span>02 · RECORD</span><h3 data-ar="التسجيل">Record &amp; notify</h3><p data-ar="يُحفظ الحجز وينشأ سجل عميل بمرحلة «مؤهّل»، ثم يُطلق إشعار من جانب الخادم.">The booking is stored, a qualified CRM lead is created, and a server-side notification is fired.</p></article>
-          <article class="case-step" data-reveal style="--d:.12s"><span>03 · SYNC</span><h3 data-ar="المزامنة">Calendar sync</h3><p data-ar="تحصل على ملف .ics بالموعد والتخصص والمرجع وتذكير قبل ساعة.">You get an .ics file with the time, specialty, reference and a one-hour reminder.</p></article>
+          <article class="case-step" data-reveal><h3 data-ar="تشرح المشكلة">You explain the problem</h3><p data-ar="ما الذي لا يعمل اليوم، ومن المتأثر به، وما الموعد الذي يهمك.">What is not working today, who it affects, and the date that matters to you.</p></article>
+          <article class="case-step" data-reveal style="--d:.06s"><h3 data-ar="نسأل ونحدد النطاق">We ask and set the scope</h3><p data-ar="تتحدث مع المؤسس الذي سيقود العمل، لا مع مندوب مبيعات.">You speak with the founder who would lead the work, not a sales rep.</p></article>
+          <article class="case-step" data-reveal style="--d:.12s"><h3 data-ar="تخرج بخطوة تالية">You leave with a next step</h3><p data-ar="نطاق، أو سعر، أو رأي صريح بأننا لسنا الخيار المناسب.">A scope, a price, or a straight answer that we are not the right fit.</p></article>
         </div>
+      </section>
+
+      <section class="section container section--tight" aria-label="SPECIALTY · SLOT · CONFIRMATION" data-ar-label="التخصص · الموعد · التأكيد">
+        <figure class="live-figure live-figure--wide live-figure--plate" data-reveal>
+          {media_img('art-book-steps', 'Abstract illustrative plate of three settled steps toward one call — not a product screenshot', 'لوحة توضيحية تجريدية لثلاث خطوات منتهية نحو مكالمة واحدة — ليست لقطة منتج', sizes='(max-width: 720px) 92vw, 1200px')}
+          <figcaption><span data-ar="التخصص · الموعد · التأكيد">SPECIALTY · SLOT · CONFIRMATION</span><span class="live-figure__disclaimer" data-ar="عمل توضيحي للاستوديو، وليس صورة أشخاص أو عمل عميل">ILLUSTRATIVE STUDIO ARTWORK · NOT A PEOPLE OR CLIENT PHOTO</span></figcaption>
+        </figure>
+        <p class="live-media-note" data-ar="عمل فني توضيحي: يصف خطوات الحجز الثلاث وليس لقطة من جدول المواعيد ولا إثبات حجز.">Illustrative artwork: it describes the three booking steps and is not a screenshot of the scheduler or evidence of a booked call.</p>
       </section>
 
       {closing('OR JUST TALK TO US', 'أو كلّمنا مباشرة',
@@ -152,7 +150,7 @@ def build():
 '''
     return [page('/book/', title='Book a 30-Minute Discovery Call — Code & Canvas',
                 title_ar='احجز مكالمة استكشافية 30 دقيقة — Code & Canvas',
-                desc='Book a real 30-minute discovery call: choose a specialty, pick a published slot, get a confirmation, a CRM record and a calendar invite.',
-                desc_ar='احجز مكالمة استكشافية حقيقية مدتها 30 دقيقة: اختر التخصص والموعد، واحصل على تأكيد وسجل عميل ودعوة تقويم.',
+                desc='Book a free 30-minute call with a Code & Canvas founder, in Arabic or English. Choose a topic and a time, and leave with a clear next step.',
+                desc_ar='احجز مكالمة مجانية مدتها 30 دقيقة مع أحد مؤسسي Code & Canvas، بالعربية أو الإنجليزية. اختر الموضوع والموعد، واخرج بخطوة تالية واضحة.',
                 nav='contact', body=body, og_image='/assets/brand/og/book.png', view_track='service_view',
                 scripts=('/assets/js/pages.js', '/assets/js/booking.js'), ld=[ld])]

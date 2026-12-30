@@ -968,10 +968,12 @@ main > section[id], main > nav + section[id] { scroll-margin-top: calc(var(--nav
 input[aria-invalid='true'], textarea[aria-invalid='true'], select[aria-invalid='true'] { border-color: #ffb2ca; }
 .form__status a { text-decoration: underline; text-underline-offset: .22em; }
 .form__status:empty { display: none; }
-.consent-bar { position: fixed; bottom: 18px; inset-inline: 18px; margin-inline: auto; max-width: 620px; z-index: 160; padding: 24px; background: #12122f; border-radius: var(--r-lg); box-shadow: 0 8px 50px #0008; }
-.consent-bar p { margin-bottom: 16px; }
+.consent-bar { position: fixed; bottom: 14px; inset-inline-start: 14px; max-width: min(400px, calc(100vw - 28px)); z-index: 160; padding: 14px 16px; background: #12122f; border-radius: var(--r-lg); box-shadow: 0 8px 50px #0008; }
+.consent-bar p { margin-bottom: 10px; font-size: 13px; line-height: 1.55; }
+.consent-bar .btn-row { gap: 8px; }
+.consent-bar .btn { min-height: 44px; padding: 8px 18px; font-size: 13.5px; }
 @media (max-width: 560px) {
-  .consent-bar { padding: 18px; }
+  .consent-bar { inset-inline: 10px; bottom: 10px; max-width: none; padding: 12px 14px; }
   .btn { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) { .consent-bar { transition: none; } }

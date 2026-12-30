@@ -311,7 +311,7 @@ def article(p, by_slug):
           <div class="funnel" data-reveal>
             <div class="funnel__item"><small data-ar="الخدمة">01 · SERVICE</small><a href="/services/brand-identity-design/" data-ar="هوية العلامة والأنظمة">Brand identity &amp; systems</a><p data-ar="النطاق والمخرجات والخطوات.">Scope, deliverables and steps.</p></div>
             <div class="funnel__item"><small data-ar="دراسة">02 · WORK</small><a href="/work/bilingual-brand-system/" data-ar="دراسة منظومة العلامة">Brand-system study</a><p data-ar="المنهج مطبّقًا على موجز كامل.">The method on a full brief.</p></div>
-            <div class="funnel__item"><small data-ar="الدعوة">03 · CTA</small><a href="/contact/?inquiry=MA-03#message" data-track="cta_click" data-track-id="article-funnel" data-ar="استفسار بنطاق">Send a scoped inquiry</a><p data-ar="يصل كسجل عميل موثّق.">Arrives as a logged lead.</p></div>
+            <div class="funnel__item"><small data-ar="الدعوة">03 · CTA</small><a href="/contact/?inquiry=MA-03#message" data-track="cta_click" data-track-id="article-funnel" data-ar="استفسار بنطاق">Send a scoped inquiry</a><p data-ar="نرد خلال يوم عمل واحد.">We reply within one business day.</p></div>
             <div class="funnel__item"><small data-ar="العميل">04 · LEAD</small><a href="/book/" data-track="cta_click" data-track-id="article-book" data-ar="احجز مكالمة">Book a 30-min call</a><p data-ar="تأكيد حقيقي ودعوة تقويم.">Real confirmation + calendar.</p></div>
           </div>
         </section>

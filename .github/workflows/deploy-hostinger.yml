@@ -51,7 +51,7 @@ jobs:
         run: npm test
 
       - name: 4 · First-party API / CRM / booking smoke test
-        run: npm run verify:api && sh scripts/smoke-php.sh
+        run: npm run verify:api && sh scripts/smoke-php.sh && node scripts/smoke-admin.mjs
 
       - name: 5 · Production build
         run: npm run build

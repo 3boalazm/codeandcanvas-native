@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 const CHECK = process.argv.includes('--check');
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'docs', 'scripts', 'assets', 'Unselected files', 'test-results', 'playwright-report']);
+const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'docs', 'scripts', 'assets', 'admin', 'Unselected files', 'test-results', 'playwright-report']);
 
 const hashOf = (assetPath) => {
   const abs = join(ROOT, assetPath);

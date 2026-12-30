@@ -11,7 +11,7 @@
      network works, so content updates are never held back.
    · Static assets (/assets/**, manifest, icons): stale-while-revalidate —
      instant from cache, refreshed in the background.
-   · Never touched: /api/*, /crm/*, /_vercel/*, /build-info.json, non-GET and
+   · Never touched: /api/*, /crm/*, /admin/*, /admin-api/*, /_vercel/*, /build-info.json, non-GET and
      cross-origin requests. Forms, analytics and the lead pipeline always go
      straight to the network.
    · No clients.claim() and no skipWaiting(): an already-open tab is never
@@ -21,7 +21,7 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = 'cc-app-2026-11-10-1';
+const VERSION = 'cc-app-2026-12-30-1';
 const SHELL = `${VERSION}-shell`;
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
@@ -44,7 +44,7 @@ const CORE = [
   '/assets/brand/app/icon-192.png',
 ];
 
-const BYPASS = ['/api/', '/crm', '/_vercel/', '/build-info.json', '/sw.js'];
+const BYPASS = ['/api/', '/crm', '/admin', '/_vercel/', '/build-info.json', '/sw.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

@@ -243,6 +243,20 @@ for (const probe of redirectProbes()) {
   }
 }
 
+/* 5 · security headers come from .htaccess. If that file is lost in a deploy the
+   pages still answer 200, so check for it explicitly on the real HTTPS host. */
+if (BASE.startsWith('https://') && !networkError) {
+  try {
+    const res = await fetch(BASE + '/', { headers: { 'User-Agent': 'cc-live-verify/2.0' } });
+    const missing = ['content-security-policy', 'strict-transport-security', 'x-content-type-options', 'x-frame-options', 'referrer-policy']
+      .filter((h) => !res.headers.get(h));
+    out.push({ route: 'security headers on /', url: BASE + '/', status: res.status, ok: !missing.length,
+      problems: missing.length ? [`missing: ${missing.join(', ')}`] : [] });
+  } catch (e) {
+    networkError = e.message;
+  }
+}
+
 const warned = out.filter((r) => r.warn);
 
 if (AS_JSON) {

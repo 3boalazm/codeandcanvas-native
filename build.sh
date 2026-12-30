@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copies the deployable static site into dist/ (no transforms — the committed HTML is already final).
+# Copies the deployable static site into dist/ (the committed HTML is already final).
 set -eu
 rm -rf dist
 mkdir -p dist
@@ -20,6 +20,19 @@ for d in */; do
   case "$d" in assets|dist|docs|node_modules|partials|scripts) continue ;; esac
   if [ -f "$d/index.html" ]; then cp -R "$d" dist/; fi
 done
+# Source masters stay in the repository: pages use the .webp / .woff2 versions,
+# and the PNG and TTF originals alone were ~57 MB of every deploy.
+if grep -rqE 'assets/media/[^" )]+\.png|assets/fonts/[^" )]+\.ttf' dist --include='*.html' --include='*.css' --include='*.js'; then
+  echo 'build: a page references a PNG/TTF master; link the .webp/.woff2 version instead' >&2
+  exit 1
+fi
+rm -f dist/assets/media/*.png dist/assets/fonts/*.ttf
+rm -rf 'dist/assets/brand/Brand Owners' # uncropped portrait originals
+# /_vercel/insights only exists on Vercel; elsewhere it is a 404 on every page.
+if [ -z "${VERCEL:-}" ]; then
+  find dist -name '*.html' -exec sed -i.bak '/\/_vercel\/insights\/script\.js/d' {} +
+  find dist -name '*.html.bak' -delete
+fi
 # Apache / LiteSpeed rules for Hostinger (Vercel ignores this file)
 node scripts/make-htaccess.mjs _redirects dist/.htaccess
 printf 'Static site built in dist/\n'

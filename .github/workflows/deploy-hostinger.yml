@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: deploy-hostinger
@@ -71,6 +71,10 @@ jobs:
         with:
           name: dist
           path: dist/
+          # upload-artifact drops dotfiles by default, which silently removed
+          # dist/.htaccess (redirects, security and cache headers) from every deploy.
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 3
 
   deploy:
@@ -80,6 +84,8 @@ jobs:
     # The owner must configure this Environment with required reviewers.
     # Without that protection rule the gate alone does not constitute approval.
     environment: production
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -92,6 +98,7 @@ jobs:
       - name: Publish dist/ to the hostinger branch
         run: |
           cd dist
+          test -s .htaccess || { echo '::error::dist/.htaccess is missing — refusing to deploy without redirects and security headers'; exit 1; }
           git init -q -b hostinger
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -108,6 +115,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # Without dist/ the verifier cannot crawl the built routes or check hashes.
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
 
       - name: Wait for the host to pick up the new branch
         run: sleep 45

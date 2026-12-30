@@ -183,6 +183,22 @@ try {
   ok('GET /api/export.csv → CSV', csv.status === 200 && /id|name|email/i.test(csv.body));
   const crm = await j('/crm/');
   ok('GET /crm/ → noindex lead desk', crm.status === 200 && /Lead Desk/.test(crm.body) && /Qualified/.test(crm.body));
+
+  /* Security: formula injection, URL tokens, closed-by-default admin, lockout. */
+  await post('/api/contact', { name: '=HYPERLINK("https://evil.example")', email: 'csv@example.invalid', message: 'Formula injection probe.', consent: 'on' });
+  const csv2 = await j('/api/export.csv', { headers: { Authorization: `Bearer ${TOKEN}` } });
+  ok('CSV export neutralises spreadsheet formulas', csv2.body.includes(`"'=HYPERLINK(`) && !csv2.body.includes('"=HYPERLINK('));
+  const urlToken = await j(`/api/leads?token=${encodeURIComponent(TOKEN)}`);
+  ok('admin token in the URL is refused', urlToken.status === 401, `status ${urlToken.status}`);
+  const closed = createApi({ root: ROOT, env: { NODE_ENV: 'production', CC_DATA_DIR: join(DIR, 'closed') } });
+  const closedServer = createServer((req, res) => { closed.handle(req, res, new URL(req.url, 'http://localhost')); });
+  await new Promise((r) => closedServer.listen(0, '127.0.0.1', r));
+  const noDefault = await fetch(`http://127.0.0.1:${closedServer.address().port}/api/leads`, { headers: { Authorization: 'Bearer cc-local-admin' } });
+  closedServer.close();
+  ok('production without CC_ADMIN_TOKEN keeps admin routes closed', noDefault.status === 401, `status ${noDefault.status}`);
+  let last = 0;
+  for (let i = 0; i < 12; i++) last = (await j('/api/leads', { headers: { Authorization: `Bearer wrong-${i}`, 'X-Forwarded-For': `10.0.0.${i}` } })).status;
+  ok('repeated wrong tokens are locked out, spoofed IPs included', last === 429, `status ${last}`);
 } finally {
   await new Promise((r) => server.close(r));
   rmSync(DIR, { recursive: true, force: true });

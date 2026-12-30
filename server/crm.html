@@ -41,7 +41,7 @@
     <input type="password" id="token" placeholder="Admin token" aria-label="Admin token" />
     <button class="btn btn--go" id="connect" type="button">Connect</button>
     <button class="btn" id="refresh" type="button">Refresh</button>
-    <a class="btn" id="csv" href="/api/export.csv">Export CSV</a>
+    <button class="btn" id="csv" type="button">Export CSV</button>
   </div>
 </header>
 <main>
@@ -58,13 +58,13 @@
   const LABEL = { new:'New', qualified:'Qualified', proposal:'Proposal', won:'Won', lost:'Lost' };
   const $ = (s) => document.querySelector(s);
   const tokenEl = $('#token'), qEl = $('#q');
-  tokenEl.value = localStorage.getItem('cc-crm-token') || '';
-  const headers = () => ({ 'Authorization': 'Bearer ' + (tokenEl.value.trim() || localStorage.getItem('cc-crm-token') || ''), 'Content-Type': 'application/json' });
+  tokenEl.value = sessionStorage.getItem('cc-crm-token') || '';
+  const headers = () => ({ 'Authorization': 'Bearer ' + (tokenEl.value.trim() || sessionStorage.getItem('cc-crm-token') || ''), 'Content-Type': 'application/json' });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let leads = [];
 
   async function load() {
-    localStorage.setItem('cc-crm-token', tokenEl.value.trim());
+    sessionStorage.setItem('cc-crm-token', tokenEl.value.trim());
     $('#error').textContent = '';
     try {
       const [a, b] = await Promise.all([
@@ -75,7 +75,6 @@
       leads = data.leads || [];
       $('#stats').innerHTML = [['leads', stats.leads], ['bookings', stats.bookings], ['events', stats.events],
         ...STAGES.map((s) => [s, stats.byStage[s]])].map(([k,v]) => `<div class="stat"><b>${esc(v ?? 0)}</b><span>${esc(LABEL[k] ?? k)}</span></div>`).join('');
-      $('#csv').href = '/api/export.csv?token=' + encodeURIComponent(tokenEl.value.trim());
       render();
     } catch (e) { $('#error').innerHTML = `<p class="notice">${esc(e.message)}</p>`; }
   }
@@ -110,6 +109,14 @@
     const id = el.dataset.id;
     if (e.target.closest('[data-save]')) return patch(id, { stage: el.querySelector('[data-stage]').value });
     if (e.target.closest('[data-note]')) { const note = prompt('Pipeline note'); if (note) return patch(id, { note }); }
+  });
+  // Fetched with the header so the admin token never appears in a URL or access log.
+  $('#csv').addEventListener('click', async () => {
+    const r = await fetch('/api/export.csv', { headers: headers() });
+    if (!r.ok) { $('#error').innerHTML = '<p class="notice">Export refused. Check the token.</p>'; return; }
+    const url = URL.createObjectURL(await r.blob());
+    Object.assign(document.createElement('a'), { href: url, download: 'cc-leads.csv' }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   $('#connect').addEventListener('click', load);
   $('#refresh').addEventListener('click', load);

@@ -11,9 +11,9 @@
 
    No secrets are committed: CC_ADMIN_TOKEN and CC_NOTIFY_WEBHOOK come from env.
    ========================================================================== */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 
 const STAGES = ['new', 'qualified', 'proposal', 'won', 'lost'];
 const SPECIALTIES = new Set(['brand', 'product', 'technology', 'healthcare', 'general']);
@@ -36,6 +36,8 @@ const text = (res, status, body, type = 'text/plain; charset=utf-8', headers = {
   res.end(body);
 };
 const clean = (v, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+/* A leading = + - @ makes spreadsheets run the cell as a formula. */
+const csvCell = (v) => String(v ?? '').replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""');
 const safe = (s) => String(s).replace(/[^\w./@-]/g, '').slice(0, 80);
 
 function readJson(req) {
@@ -56,8 +58,11 @@ function readJson(req) {
 
 export function createApi({ root, env = process.env } = {}) {
   const dataDir = resolve(env.CC_DATA_DIR || join(root, '.data'));
-  mkdirSync(dataDir, { recursive: true });
-  const token = env.CC_ADMIN_TOKEN || 'cc-local-admin';
+  mkdirSync(dataDir, { recursive: true, mode: 0o700 }); // holds personal data
+  /* No built-in token in production: without CC_ADMIN_TOKEN the admin routes
+     stay closed instead of opening with a value published in this repository. */
+  const token = env.CC_ADMIN_TOKEN || (env.NODE_ENV === 'production' ? '' : 'cc-local-admin');
+  const trustProxy = env.CC_TRUST_PROXY === '1';
   const webhook = env.CC_NOTIFY_WEBHOOK || '';
   const commit = (env.CC_BUILD_COMMIT || 'dev').slice(0, 40);
   const files = {
@@ -72,8 +77,8 @@ export function createApi({ root, env = process.env } = {}) {
   const load = (key) => { try { return JSON.parse(readFileSync(files[key], 'utf8')); } catch { return []; } };
   const save = (key, value) => {
     const tmp = `${files[key]}.tmp`;
-    writeFileSync(tmp, JSON.stringify(value, null, 2));
-    writeFileSync(files[key], readFileSync(tmp)); // atomic-ish rename-free write for static hosts
+    writeFileSync(tmp, JSON.stringify(value, null, 2), { mode: 0o600 });
+    renameSync(tmp, files[key]); // atomic: a crash never leaves a half-written store
   };
   const id = (prefix) => `${prefix}-${Date.now().toString(36)}-${randomUUID().slice(0, 8)}`;
 
@@ -83,9 +88,12 @@ export function createApi({ root, env = process.env } = {}) {
     const now = Date.now();
     const list = (hits.get(key) || []).filter((t) => now - t < windowMs);
     list.push(now); hits.set(key, list);
+    if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] >= 600000) hits.delete(k);
     return list.length > limit;
   };
-  const clientIp = (req) => clean(req.headers['x-forwarded-for']?.split(',')[0] || req.socket.remoteAddress || 'unknown', 80);
+  /* X-Forwarded-For is visitor-controlled unless a proxy sets it. Behind one
+     (CC_TRUST_PROXY=1) use the last entry, which is the one the proxy appended. */
+  const clientIp = (req) => clean((trustProxy && req.headers['x-forwarded-for']?.split(',').pop()) || req.socket.remoteAddress || 'unknown', 80);
   const originOk = (req) => {
     const origin = req.headers.origin;
     if (!origin) return true;
@@ -94,10 +102,11 @@ export function createApi({ root, env = process.env } = {}) {
       return new URL(origin).host === host;
     } catch { return false; }
   };
-  const authorized = (req, url) => {
+  const digest = (v) => createHash('sha256').update(String(v)).digest();
+  const authorized = (req) => {
     const bearer = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-    const supplied = bearer || req.headers['x-cc-token'] || url.searchParams.get('token') || '';
-    return supplied && supplied === token;
+    const supplied = bearer || req.headers['x-cc-token'] || '';
+    return !!token && !!supplied && timingSafeEqual(digest(supplied), digest(token));
   };
 
   /* ---------------- Events / notifications ---------------- */
@@ -204,7 +213,7 @@ export function createApi({ root, env = process.env } = {}) {
         })();
     const end = new Date(start.getTime() + 30 * 60000);
     const fmt = (x) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const esc = (s) => String(s).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n').slice(0, 500);
+    const esc = (s) => String(s).replace(/([,;\\])/g, '\\$1').replace(/\r\n?|\n/g, '\\n').slice(0, 500);
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Code and Canvas//Booking//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       'BEGIN:VEVENT', `UID:${booking.id}@codeandcanvas.net`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
       `SUMMARY:${esc('Code & Canvas — 30-min discovery call')}`,
@@ -227,7 +236,9 @@ export function createApi({ root, env = process.env } = {}) {
 
     /* Admin-only reads / writes */
     if (path === '/api/leads' || path === '/api/bookings' || path === '/api/stats' || path === '/api/export.csv' || path.startsWith('/api/leads/')) {
-      if (!authorized(req, url)) return json(res, 401, { accepted: false, error: 'admin token required' });
+      const adminIp = `admin:${clientIp(req)}`;
+      if ((hits.get(adminIp) || []).filter((t) => Date.now() - t < 600000).length >= 10) return json(res, 429, { accepted: false, error: 'too many failed attempts' });
+      if (!authorized(req)) { rateLimited(adminIp, 10, 600000); return json(res, 401, { accepted: false, error: 'admin token required' }); }
       if (path === '/api/leads' && req.method === 'GET') return json(res, 200, { accepted: true, leads: load('leads') });
       if (path === '/api/bookings' && req.method === 'GET') return json(res, 200, { accepted: true, bookings: load('bookings') });
       if (path === '/api/stats' && req.method === 'GET') {
@@ -238,7 +249,7 @@ export function createApi({ root, env = process.env } = {}) {
       if (path === '/api/export.csv' && req.method === 'GET') {
         const rows = [['id', 'createdAt', 'kind', 'name', 'email', 'organization', 'inquiry', 'stage', 'score']];
         for (const l of load('leads')) rows.push([l.id, l.createdAt, l.kind, l.name, l.email, l.organization, l.inquiry, l.stage, l.score]);
-        const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        const csv = rows.map((r) => r.map((v) => `"${csvCell(v)}"`).join(',')).join('\r\n');
         return text(res, 200, csv, 'text/csv; charset=utf-8', { 'Content-Disposition': 'attachment; filename="cc-leads.csv"' });
       }
       const match = path.match(/^\/api\/leads\/(lead-[\w-]+)$/);

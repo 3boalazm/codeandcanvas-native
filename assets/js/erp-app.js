@@ -459,6 +459,7 @@
     });
 
     // Builder
+    $('#builderForm').addEventListener('submit', (e) => e.preventDefault());
     $('#builderForm').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-k]');
       if (!b) return;

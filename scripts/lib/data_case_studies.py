@@ -14,8 +14,9 @@ Honesty contract
   * No testimonial, metric, screenshot, client name or result was invented.
     Where a repository is not publicly reachable, the page says so and limits
     itself to what the live deployment shows.
-  * All artwork used on these pages is AI-generated illustrative studio art,
-    labelled on the page, never a product screenshot or a photo of real work.
+  * A page with `shot=` shows a real product screen. Every other image is
+    AI-generated illustrative studio art and is labelled so on the page.
+  * Nile Pharma Food and Ummah Academy moved to data_selected_work.py.
   * Anything stronger requires the permission → evidence → attribution gate on
     /work/ and docs/ASSET-AND-CLAIM-REGISTER.md.
 """
@@ -73,6 +74,7 @@ def C(**kw):
     status_en, status_ar = kw.pop('status', ('Live deployment', 'موقع مباشر'))
     kw['status'], kw['status_ar'] = status_en, status_ar
     kw.setdefault('source_note', None)
+    kw.setdefault('shot', None)  # real screen in assets/media/profile/, else illustrative art
     kw.setdefault('role', ROLE)
     kw.setdefault('evidence', EVIDENCE)
     kw.setdefault('track', 'product')
@@ -81,7 +83,7 @@ def C(**kw):
 
 CASE_STUDIES = [
     C(
-        slug='maqloop', title='MAQLOOB', title_ar='مقلوب', year='2026', track='product',
+        slug='maqloop', shot='maqloob', title='MAQLOOB', title_ar='مقلوب', year='2026', track='product',
         kicker='INDEPENDENT APPAREL · ARABIC FIRST', kicker_ar='أزياء مستقلة · عربية أولًا',
         lede='Numbered apparel releases with honest specs, labelled concept visuals and tools that let a visitor play with the graphic before deciding.',
         lede_ar='إصدارات ملابس مرقّمة بمواصفات صريحة، وتصوّرات بصرية مُعلَّنة، وأدوات تتيح للزائر اللعب بالجرافيك قبل القرار.',
@@ -133,34 +135,6 @@ CASE_STUDIES = [
         stack=[('TypeScript', 'TypeScript'), ('Parametric SVG geometry', 'هندسة SVG بارامترية'), ('3D fold preview', 'معاينة طيّ 3D'), ('MIT license', 'ترخيص MIT')],
     ),
     C(
-        slug='ummah-academy', title='Ummah Academy', title_ar='أكاديمية الأمّة', year='2026', track='product',
-        kicker='LIVE 1-ON-1 LEARNING · MULTILINGUAL', kicker_ar='تعلّم مباشر فردي · متعدد اللغات',
-        lede='A goal-first learning site for one-to-one Qur’an, Tajweed, Arabic and Islamic studies: four paths, a placement test, teacher vetting and transparent plans.',
-        lede_ar='موقع تعلّم يبدأ بالهدف لدروس فردية في القرآن والتجويد والعربية والدراسات الإسلامية: أربعة مسارات، اختبار تحديد مستوى، وتحقق من المدرّسين، وخطط معلنة.',
-        media='case-ummah',
-        alt='Abstract open book pages with glowing knowledge paths and a soft teal-violet gradient — illustrative, not a screenshot',
-        alt_ar='صفحات كتاب مفتوحة مجردة بمسارات معرفة متوهجة وتدرّج تركوازي بنفسجي — توضيحي، وليس لقطة شاشة',
-        live='https://ummahacademy.net/', repo='https://github.com/3boalazm/Ummah-academy',
-        status=('Live deployment', 'موقع مباشر'),
-        problem='A live teaching service has to explain several learning paths, how teachers are vetted, and what a plan costs — without promising any particular outcome.',
-        problem_ar='على خدمة تعليم مباشر أن تشرح مسارات تعلّم متعددة، وكيف يُتحقَّق من المدرّسين، وتكلفة كل خطة، من دون الوعد بنتيجة بعينها.',
-        approach='Navigation starts with who is learning and what they want, then moves to courses, a placement test, a documented teacher-vetting process and plan tables.',
-        approach_ar='يبدأ التنقّل بمن يتعلّم وماذا يريد، ثم ينتقل إلى المسارات واختبار المستوى وشرح موثّق لآلية التحقق من المدرّسين وجداول الخطط.',
-        build=[
-            ('Four course paths: Qur’an & Tajweed, Arabic Language, Ummah Cubs and Islamic Studies.', 'أربعة مسارات: القرآن والتجويد، اللغة العربية، أشبال الأمّة، والدراسات الإسلامية.'),
-            ('A placement test, site search and a "who is learning" chooser.', 'اختبار تحديد مستوى، وبحث داخل الموقع، واختيار «من المتعلّم».'),
-            ('A documented four-stage teacher check and a chain-of-transmission explanation.', 'شرح موثّق لفحص المدرّسين على أربع مراحل، وتوضيح سلسلة السند.'),
-            ('Transparent 30- and 60-minute plan tables, session reports and a family portal.', 'جداول خطط معلنة لجلسات 30 و60 دقيقة، وتقارير بعد كل جلسة، وبوابة للأسرة.'),
-        ],
-        keeps=[
-            ('Multilingual, Arabic/RTL-ready static pages and an installable PWA layer.', 'صفحات ثابتة متعددة اللغات تدعم العربية وRTL، وطبقة PWA قابلة للتثبيت.'),
-            ('Course, pricing and FAQ content structures.', 'بنى محتوى للمسارات والأسعار والأسئلة الشائعة.'),
-            ('Consent-gated measurement rather than default third-party tracking.', 'قياس مشروط بالموافقة بدل تتبّع طرف ثالث افتراضي.'),
-        ],
-        stack=[('Astro', 'Astro'), ('Multilingual · RTL', 'متعدد اللغات · RTL'), ('PWA · offline', 'PWA · دون اتصال'), ('Static content', 'محتوى ثابت')],
-        source_note=('The founder’s earlier case study describes an in-progress Astro build with 5 languages and 23 routes at ummah-academy.vercel.app; the owner-supplied live domain ummahacademy.net now publishes a fuller course, teacher-vetting and pricing site. Both are recorded here as separate points in time.', 'تصف دراسة المؤسس السابقة نسخة Astro قيد التنفيذ بخمس لغات و23 مسارًا على ummah-academy.vercel.app؛ وينشر الدومين المباشر الذي قدّمه المالك ummahacademy.net حاليًا موقعًا أوسع للمسارات والتحقق من المدرّسين والأسعار. الاثنان موثّقان هنا كنقطتين زمنيتين مختلفتين.'),
-    ),
-    C(
         slug='zad', title='Zad', title_ar='زاد', year='2025–26', track='product',
         kicker='OFFLINE-FIRST WORSHIP COMPANION', kicker_ar='رفيق عبادة يعمل دون اتصال',
         lede='An ad-free, offline-first Islamic companion covering prayer times, Qur’an plans, adhkar, a digital tasbih and seasonal guides, with optional cloud sync.',
@@ -190,7 +164,7 @@ CASE_STUDIES = [
         stack=[('PWA', 'PWA'), ('Service Worker', 'Service Worker'), ('Firebase', 'Firebase'), ('Node/TypeScript · PostgreSQL', 'Node/TypeScript · PostgreSQL'), ('64 screens', '64 شاشة')],
     ),
     C(
-        slug='ibrahim-taha-axiom', title='Ibrahim Taha Axiom', title_ar='إبراهيم طه · Axiom', year='2026', track='product',
+        slug='ibrahim-taha-axiom', shot='ax-hero', title='Ibrahim Taha Axiom', title_ar='إبراهيم طه · Axiom', year='2026', track='product',
         kicker='ACADEMIC IDENTITY · SOURCED NUMBERS', kicker_ar='هوية أكاديمية · أرقام بمصادرها',
         lede='A bilingual academic platform where every metric states what it counts, publications link to evidence, and an interactive lab states what it does not prove.',
         lede_ar='منصة أكاديمية ثنائية اللغة: كل رقم يوضّح ماذا يحصي، وكل بحث مرتبط بدليله، ومختبر تفاعلي يصرّح بما لا يُثبته.',
@@ -244,7 +218,7 @@ CASE_STUDIES = [
         stack=[('Next.js', 'Next.js'), ('TypeScript', 'TypeScript'), ('Bilingual AR/EN · RTL', 'عربي/إنجليزي · RTL'), ('WhatsApp enquiry', 'استفسار واتساب')],
     ),
     C(
-        slug='craft-egypt', title='Craft Egypt', title_ar='حِرَف مصر', year='2026', track='product',
+        slug='craft-egypt', shot='craft-product', title='Craft Egypt', title_ar='حِرَف مصر', year='2026', track='product',
         kicker='HERITAGE CRAFTS · MADE TO ORDER', kicker_ar='حِرَف تراثية · طلب حسب الطلب',
         lede='An Arabic RTL storefront and regional craft atlas for Egyptian copperware, textiles, pottery and decor, built around a made-to-order enquiry flow.',
         lede_ar='متجر عربي RTL وأطلس للحِرَف الإقليمية للمشغولات النحاسية والمنسوجات والخزف والديكور، مبني حول تدفق طلبات حسب الطلب.',
@@ -272,7 +246,7 @@ CASE_STUDIES = [
         source_note=('The supplied repository URL is not publicly reachable (404/403), so this page documents only what the live deployment shows. No code-level claim is made.', 'رابط المستودع المُقدَّم غير متاح للعامة (404/403)، لذا توثّق هذه الصفحة ما يظهر في الموقع المباشر فقط، دون أي ادعاء على مستوى الكود.'),
     ),
     C(
-        slug='speech-to-text-studio', title='Speech to Text Studio', title_ar='استوديو تحويل الكلام إلى نص', year='2026', track='product',
+        slug='speech-to-text-studio', shot='mahtool-studio', title='Speech to Text Studio', title_ar='استوديو تحويل الكلام إلى نص', year='2026', track='product',
         kicker='RESILIENT TRANSCRIPTION · SERVER-SIDE FAILOVER', kicker_ar='نسخ مرن · تبديل تلقائي من الخادم',
         lede='Upload a file or record live and get an editable transcript — four transcription engines sit behind one API route, with automatic failover the user never sees.',
         lede_ar='ارفع ملفًا أو سجّل مباشرة واحصل على نص قابل للتحرير — أربعة محرّكات نسخ خلف مسار API واحد، مع تبديل تلقائي لا يراه المستخدم.',
@@ -300,7 +274,7 @@ CASE_STUDIES = [
         stack=[('Next.js', 'Next.js'), ('TypeScript', 'TypeScript'), ('4 STT engines', '4 محرّكات نسخ'), ('PWA', 'PWA')],
     ),
     C(
-        slug='pharmacy-saas', title='Pharmacy SaaS — Web Frontend', title_ar='صيدليتي · واجهة الويب', year='2026', track='product',
+        slug='pharmacy-saas', shot='pharm-dash', title='Pharmacy SaaS — Web Frontend', title_ar='صيدليتي · واجهة الويب', year='2026', track='product',
         kicker='BOUNDED CONTEXTS · FRONTEND ONLY', kicker_ar='سياقات محدودة · واجهة فقط',
         lede='A production pharmacy frontend that mirrors backend bounded contexts with strict module boundaries, Arabic RTL and precision money handling — explicitly frontend only.',
         lede_ar='واجهة صيدلية إنتاجية تعكس السياقات المحدودة للخادم بحدود استيراد صارمة، وتخطيط عربي RTL، ومعالجة دقيقة للمبالغ — ومُعلَّنة صراحةً كواجهة فقط.',
@@ -327,7 +301,7 @@ CASE_STUDIES = [
         source_note=('The live URL currently redirects to a login screen, so the public interface is limited. This page documents the repository contract and the founder’s case study, not a live patient workflow.', 'يُعيد الموقع المباشر حاليًا التوجيه إلى شاشة دخول، لذا الواجهة العامة محدودة. توثّق هذه الصفحة عقد المستودع ودراسة المؤسس، لا سير عمل مرضى مباشر.'),
     ),
     C(
-        slug='farm-console', title='Farm Console', title_ar='لوحة المزرعة', year='2025–26', track='product',
+        slug='farm-console', shot='farm', title='Farm Console', title_ar='لوحة المزرعة', year='2025–26', track='product',
         kicker='OFFLINE-CAPABLE LIVESTOCK PLATFORM', kicker_ar='منصة ثروة حيوانية تعمل دون اتصال',
         lede='An Arabic RTL livestock console tracking herd records, breeding lineages, veterinary schedules, feed costs and net profit, designed to survive poor connectivity.',
         lede_ar='لوحة عربية RTL لإدارة الثروة الحيوانية تتتبّع سجلات القطيع وسلالات التربية وجداول الطب البيطري وتكاليف العلف وصافي الربح، مصمّمة لتعمل مع ضعف الاتصال.',
@@ -381,7 +355,7 @@ CASE_STUDIES = [
         source_note=('The founder’s index called this project StemForge; the live deployment now publishes the name SakanWave. Both names are recorded here so the entry stays traceable.', 'أطلق فهرس المؤسس على المشروع اسم StemForge؛ وينشر الموقع المباشر حاليًا اسم SakanWave. الاسمان موثّقان هنا ليبقى المدخل قابلًا للتتبّع.'),
     ),
     C(
-        slug='oltre-collective', title='OLTRÈ Collective', title_ar='OLTRÈ Collective', year='2026', track='product',
+        slug='oltre-collective', shot='oltre', title='OLTRÈ Collective', title_ar='OLTRÈ Collective', year='2026', track='product',
         kicker='BILINGUAL STREETWEAR · COMMERCE', kicker_ar='أزياء شارعية ثنائية اللغة · تجارة',
         lede='A bilingual streetwear storefront and admin dashboard pairing editorial lookbooks with cart, wishlist, loyalty and order flows.',
         lede_ar='متجر أزياء شارعية ثنائي اللغة ولوحة إدارة تجمع عروضًا تحريرية مع السلة والمفضلة والولاء وتدفقات الطلبات.',
@@ -431,33 +405,6 @@ CASE_STUDIES = [
             ('A bilingual dictionary and a documented view map.', 'قاموس ثنائي اللغة وخريطة عروض موثّقة.'),
         ],
         stack=[('HTML · CSS · JavaScript', 'HTML · CSS · JavaScript'), ('LocalStorage', 'LocalStorage'), ('No build step', 'بلا خطوة بناء'), ('Optional Firebase sync', 'مزامنة Firebase اختيارية')],
-    ),
-    C(
-        slug='nile-pharma-food', title='Nile Pharma Food', title_ar='نايل فارما فود', year='2020–26', track='identity',
-        kicker='BRAND SYSTEM → LIVE PRODUCT SITE', kicker_ar='منظومة علامة ← موقع منتج مباشر',
-        lede='One brand arc: a governed bilingual identity, then a live Arabic-first product site that starts with a question, cites its sources and keeps medical advice with the specialist.',
-        lede_ar='مسار علامة واحد: هوية ثنائية اللغة محكومة، ثم موقع منتج عربي أولًا يبدأ بالسؤال، ويذكر مصادره، ويُبقي المشورة الطبية عند المختص.',
-        media='case-npf',
-        alt='Abstract pharmaceutical packaging panels, leaflet typography and care ribbons in teal and violet — illustrative, not a pack photograph',
-        alt_ar='لوحات تغليف دوائية مجردة وطباعة نشرات وشرائط رعاية بالتركوازي والبنفسجي — توضيحي، وليس صورة عبوة',
-        live='https://nilepharmafood.com/',
-        problem='Health products are usually sold before they are explained; a brand system alone does not fix that, and a storefront alone does not keep the identity coherent.',
-        problem_ar='تُباع المنتجات الصحية غالبًا قبل أن تُشرح؛ ومنظومة العلامة وحدها لا تصلح ذلك، والمتجر وحده لا يحفظ تماسك الهوية.',
-        approach='Govern the bilingual identity first, then publish a question-led site where product information comes from original leaflets, claims cite their source, and measurement is consent-gated.',
-        approach_ar='حوكمة الهوية ثنائية اللغة أولًا، ثم نشر موقع يبدأ بالسؤال، تُؤخذ معلومات المنتج من نشراته الأصلية، وتُذكر مصادر الادعاءات، ويكون القياس مشروطًا بالموافقة.',
-        build=[
-            ('A bilingual brand system covering packaging, shelf presence and campaign governance.', 'منظومة علامة ثنائية اللغة للتغليف والحضور على الأرفف وحوكمة الحملات.'),
-            ('A live Arabic-first site with six question-led learning paths and an eight-product index.', 'موقع مباشر عربي أولًا بستة مسارات معرفية تبدأ بالسؤال، وفهرس لثمانية منتجات.'),
-            ('Product pages, health-basics cards, quality-sourcing and scientific-collaboration areas.', 'صفحات منتجات، وكروت «الصحة ببساطة»، ومناطق للمصدر والجودة والتعاون العلمي.'),
-            ('Consent-gated analytics and an explicit "not a substitute for a doctor or pharmacist" boundary.', 'تحليلات مشروطة بالموافقة، وحدّ صريح «لا تغني عن الطبيب أو الصيدلي».'),
-        ],
-        keeps=[
-            ('A bilingual brand and content model.', 'نموذج علامة ومحتوى ثنائي اللغة.'),
-            ('Product records with sourcing references.', 'سجلات منتجات بإحالات إلى مصادرها.'),
-            ('A published privacy/consent interface.', 'واجهة خصوصية وموافقة منشورة.'),
-        ],
-        stack=[('Arabic RTL', 'عربية RTL'), ('Brand governance', 'حوكمة علامة'), ('CMS-driven content', 'محتوى عبر CMS'), ('Consent-gated analytics', 'تحليلات مشروطة بالموافقة')],
-        source_note=('The supplied NPF repository URL is not publicly reachable (404/403). This page documents the live site and the founder’s brand-system case study; no code-level claim is made.', 'رابط مستودع NPF المُقدَّم غير متاح للعامة (404/403). توثّق هذه الصفحة الموقع المباشر ودراسة منظومة العلامة للمؤسس، دون أي ادعاء على مستوى الكود.'),
     ),
     C(
         slug='evolve-system', title='Evolve System', title_ar='Evolve System', year='2026', track='product',

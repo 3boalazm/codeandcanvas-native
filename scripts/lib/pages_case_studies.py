@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
-"""/work/<project>/ — 15 detailed, bilingual, evidence-led project case studies.
+"""/work/<project>/ — 13 detailed, bilingual, evidence-led project case studies.
 
 Each page documents one distinct project from the owner-supplied live URLs and
 GitHub repositories. The structure is identical on purpose: problem, approach,
 role, concrete build, verifiable checks, source links and explicit evidence
-limits. Artwork is illustrative and labelled; no client screenshot or outcome
-is implied. Source data lives in scripts/lib/data_case_studies.py.
+limits. Projects with `shot=` show a real product screen; other artwork is
+illustrative and labelled. No outcome is implied. Source data lives in scripts/lib/data_case_studies.py.
 """
 from h import esc, crumbs, btn, closing, page, media_img, sec_head, icon
 from data_case_studies import CASE_STUDIES, LABELS
+from pages_selected import shot_img
 
 CSS = '    <link rel="stylesheet" href="/assets/css/case-study.css" />\n'
 TRACKS = {
@@ -30,6 +31,10 @@ def _li(en, ar, cls=''):
 def _ext(url, en, ar):
     return (f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
             f'<span data-ar="{esc(ar)}">{esc(en)}</span></a>')
+
+
+def _shot(c, **kw):
+    return shot_img(c['shot'] + '.webp', f"{c['title']}: product screen", f"{c['title_ar']}: شاشة المنتج", **kw)
 
 
 def _case_page(c):
@@ -55,7 +60,16 @@ def _case_page(c):
         <div class="hero__ctas" data-reveal style="--d:.28s">{btn('Back to the work index', 'العودة إلى فهرس الأعمال', '/work/', 'primary', 'grid')}{btn('Book a 30-min call', 'احجز مكالمة 30 دقيقة', '/book/', 'glass', 'calendar')}</div>
       </section>'''
 
-    visual = f'''
+    if c['shot']:
+        visual = f'''
+      <section class="section container section--tight" aria-label="Product screen" data-ar-label="شاشة المنتج">
+        <figure class="cs-shot cs-shot--lead" data-reveal>
+          <div class="cs-shot__frame">{_shot(c, sizes='(max-width: 1240px) 94vw, 1200px', eager=True)}</div>
+          <figcaption>{_b(c['title'], c['title_ar'], 'b')}{_b('Product screen from the live or demo build.', 'شاشة المنتج من النسخة الحية أو التجريبية.')}</figcaption>
+        </figure>
+      </section>'''
+    else:
+        visual = f'''
       <section class="section container section--tight" aria-label="Illustrative case artwork" data-ar-label="عمل فني توضيحي لدراسة الحالة">
         <figure class="cs-figure" data-reveal>
           {media_img(c['media'], c['alt'], c['alt_ar'], eager=True, fetchpriority='high', sizes='(max-width: 720px) 92vw, 1400px')}
@@ -130,10 +144,6 @@ def _case_page(c):
             <p data-ar="{esc(c['evidence'][1])}">{esc(c['evidence'][0])}</p>
           </div>
         </div>
-        <div class="cs-evidence-grid" style="margin-top:16px">
-          <article class="cs-panel" data-reveal><span class="cs-panel__label" data-ar="حدود الدور">ROLE BOUNDARY</span><p data-ar="{esc(c['role'][1])}">{esc(c['role'][0])}</p></article>
-          <article class="cs-panel" data-reveal style="--d:.08s"><span class="cs-panel__label" data-ar="{esc(L['p_status'][1])}">{esc(L['p_status'][0])}</span><p data-ar="{esc(c['status_ar'])}">{esc(c['status'])}</p><p style="margin-top:10px" data-ar="لا ننشر شهادات عملاء ولا أرقام نتائج ولا لقطات شاشة غير معتمدة لهذا المشروع.">No client testimonial, measured result or unapproved screenshot is published for this project.</p></article>
-        </div>
         <div class="cs-evidence-foot">
           <a href="/work/" data-track="case_study_view" data-track-id="{esc(slug)}"><span data-ar="{esc(L['p_index'][1])}">{esc(L['p_index'][0])}</span></a>
           <a href="/claims/"><span data-ar="{esc(L['p_claims'][1])}">{esc(L['p_claims'][0])}</span></a>
@@ -154,17 +164,26 @@ def _case_page(c):
                 og_image=f'/assets/brand/og/case-{slug}.png', view_track='case_study_view')
 
 
+def _index_art(c):
+    sizes = '(max-width: 640px) 92vw, (max-width: 980px) 46vw, 400px'
+    if c['shot']:
+        return f'<div class="cs-index-card__art cs-index-card__art--shot">{_shot(c, sizes=sizes)}</div>'
+    return f'''<figure class="cs-index-card__art">
+              {media_img(c['media'], c['alt'], c['alt_ar'], sizes=sizes)}
+              <figcaption class="cs-index-card__badge" data-ar="توضيحي">ILLUSTRATIVE</figcaption>
+            </figure>'''
+
+
 def case_studies_section():
-    """The /work/ index section: 15 compact cards, each opening a full page."""
+    """The /work/ index section: compact cards, real screens first."""
     cards = []
-    for c in CASE_STUDIES:
+    # Evolve has no reachable source or build yet, so its page is not promoted here.
+    listed = [c for c in CASE_STUDIES if c['slug'] != 'evolve-system']
+    for c in sorted(listed, key=lambda c: not c['shot']):
         track_en, track_ar = TRACKS[c['track']]
         cards.append(f'''
           <a class="cs-index-card" href="/work/{esc(c['slug'])}/" data-track="case_study_view" data-track-id="{esc(c['slug'])}">
-            <figure class="cs-index-card__art">
-              {media_img(c['media'], c['alt'], c['alt_ar'], sizes='(max-width: 640px) 92vw, (max-width: 980px) 46vw, 400px')}
-              <figcaption class="cs-index-card__badge" data-ar="توضيحي">ILLUSTRATIVE</figcaption>
-            </figure>
+            {_index_art(c)}
             <div class="cs-index-card__body">
               <div class="cs-index-card__meta"><span class="wa-card__year">{esc(c['year'])}</span><span data-ar="{esc(track_ar)}">{esc(track_en)}</span></div>
               <h3 data-ar="{esc(c['title_ar'])}">{esc(c['title'])}</h3>
@@ -174,20 +193,13 @@ def case_studies_section():
           </a>''')
     return f'''
       <section class="section container section--flush-top" id="project-cases" aria-labelledby="project-cases-title">
-        {sec_head('03', 'PROJECT CASE STUDIES', 'دراسات حالة المشاريع',
-                  '<span id="project-cases-title" data-ar="خمسة عشر مشروعًا.">Fifteen projects.</span> <span class="grad-text" data-ar="صفحة موثّقة لكل واحد.">One documented page each.</span>',
-                  'Detailed bilingual pages drawn from the supplied live deployments and repositories: problem, approach, founder role, concrete build, source links and evidence limits.',
-                  'صفحات ثنائية اللغة تفصيلية من المواقع المباشرة والمستودعات المُقدَّمة: المشكلة، والمنهج، ودور المؤسس، وما بُني، وروابط المصدر، وحدود الإثبات.')}
-        <div class="work-disclaimer work-disclaimer--archive" data-reveal>
-          {icon('alert')}
-          <div>
-            <strong data-ar="توثيق مشاريع المؤسس، وليس ادعاءات عملاء مُثبتة.">Founder projects, documented — not verified studio client claims.</strong>
-            <p data-ar="كل صورة هنا عمل توضيحي مولّد لهذا الموقع ومُعلَّن بوضوح. لا نعيد نشر صور المنتجات أو لقطات الشاشة من المواقع المباشرة، ولا ندّعي نتائج مُقاسة أو تعاقدات عملاء. ثلاث ريبهات من القائمة غير متاحة للعامة؛ حالتها موضحة داخل صفحتها.">Every image here is generated illustrative artwork, clearly labelled. We do not republish product photography or screenshots from the live sites, and we claim no measured outcomes or client engagements. Three supplied repositories are not publicly reachable; their status is stated on the relevant page.</p>
-          </div>
-        </div>
+        {sec_head('02', 'PROJECT CASE STUDIES', 'دراسات حالة المشاريع',
+                  '<span id="project-cases-title" data-ar="مشاريع أخرى من المؤسس.">More projects by the founder.</span>',
+                  'Stores, tools and platforms designed and built by co-founder Mustafa Aboalazm. Each page links to the live build where there is one.',
+                  'متاجر وأدوات ومنصات صمّمها وبناها الشريك المؤسس مصطفى أبو العزم. كل صفحة تربطك بالنسخة الحية إن وُجدت.')}
         <div class="cs-index-grid" role="region" aria-label="Project case studies" data-ar-label="دراسات حالة المشاريع" tabindex="0">{''.join(cards)}</div>
         <p class="cs-index-hint" aria-hidden="true"><span data-ar="اسحب ←">SWIPE →</span></p>
-        <p class="live-media-note cs-index-note" data-ar="الصور أعمال توضيحية مولّدة، ليست لقطات شاشة للمنتجات ولا صور عملاء. الروابط الخارجية تفتح في تبويب جديد.">Artwork is generated and illustrative, not product screenshots or client photography. External links open in a new tab.</p>
+        <p class="live-media-note cs-index-note" data-ar="الصور الموسومة «توضيحي» أعمال فنية من الاستوديو وليست لقطات من المنتج.">Images marked “Illustrative” are studio artwork, not product screens.</p>
       </section>'''
 
 

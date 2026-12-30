@@ -89,3 +89,39 @@ html[data-theme='light'] .cs-evidence-foot a { color: #0f6b5c; }
 
 /* Light theme: case-card metadata uses the same dark teal as its CTA. */
 html[data-theme='light'] .cs-index-card__meta .wa-card__year { color: var(--ink-teal); }
+
+/* Real product screens (2026-12). The frame keeps the whole screen visible:
+   no crop, no dark gradient over the interface. */
+.cs-shot { margin: 0; min-width: 0; }
+.cs-shot__frame { overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--r, 18px); background: #0b0b26; }
+.cs-shot__frame img { display: block; width: 100%; height: auto; }
+.cs-shot--lead .cs-shot__frame { border-radius: var(--r-lg, 22px); box-shadow: 0 30px 90px rgba(70, 40, 180, .24); }
+.cs-shot figcaption { display: grid; gap: 4px; margin-top: 12px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+.cs-shot figcaption b { color: var(--ink); font-weight: 700; }
+.cs-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 34px); }
+.cs-meta { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 26px; padding: 0; list-style: none; }
+.cs-meta li { display: grid; gap: 3px; min-width: 0; font-size: 14.5px; line-height: 1.5; }
+.cs-meta span { color: var(--ink-3); font-size: 12.5px; }
+.cs-meta b { color: var(--ink); font-weight: 650; }
+.cs-list--spaced { margin-top: 20px; }
+.cs-selected-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
+.cs-index-card__art--shot { aspect-ratio: 2 / 1; }
+.cs-index-card__art--shot img { object-position: top; }
+.cs-selected-grid .cs-index-card__body { padding: 20px 22px 22px; }
+.cs-selected-grid .cs-index-card h3 { font-size: clamp(19px, 1.7vw, 23px); }
+.cs-selected-grid .cs-index-card p { font-size: 14.5px; line-height: 1.7; }
+.cs-status { padding: 4px 10px; border: 1px solid rgba(37, 201, 182, .4); border-radius: 999px; color: var(--teal); font-weight: 650; }
+html[data-theme='light'] .cs-status { color: #0f6b5c; border-color: rgba(15, 107, 92, .4); }
+html[data-theme='light'] .cs-shot__frame { background: #fff; }
+@media (max-width: 720px) {
+  .cs-selected-grid, .cs-shots { grid-template-columns: minmax(0, 1fr); }
+  .cs-meta { gap: 12px 26px; }
+}
+
+/* The 25-entry archive stays one tap away instead of adding 25 cards of scroll. */
+.wa-details > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); font-size: 14.5px; font-weight: 650; cursor: pointer; list-style: none; }
+.wa-details > summary::-webkit-details-marker { display: none; }
+.wa-details > summary::after { content: '+'; color: var(--teal); font-size: 18px; line-height: 1; }
+.wa-details[open] > summary::after { content: '−'; }
+.wa-details > summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.wa-details[open] > summary { margin-bottom: 22px; }

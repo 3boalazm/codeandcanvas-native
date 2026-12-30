@@ -102,6 +102,9 @@ RewriteRule (^|/)\\.git(/|$) - [R=404,L]
 RewriteCond %{QUERY_STRING} ^v=[0-9a-f]{6,}$
 RewriteRule ^assets/.+\\.(css|js)$ - [E=CC_IMMUTABLE:1]
 
+# Lead forms (server/php/index.php)
+RewriteRule ^api/(health|contact|newsletter|career)/?$ api/index.php [L]
+
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?]
 RewriteRule ^index\\.html$ / [R=301,L]

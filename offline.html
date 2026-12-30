@@ -37,7 +37,7 @@
     <h1>You're offline</h1>
     <p>This page hasn't been saved on this device yet. Reconnect and try again — pages you've already opened stay available offline.</p>
     <div class="actions">
-      <button class="primary" type="button" onclick="location.reload()">Try again</button>
+      <button class="primary" type="button" id="retry">Try again</button>
       <a class="ghost" href="/">Home</a>
       <a class="ghost" href="/ar/">العربية</a>
     </div>
@@ -47,5 +47,6 @@
     </div>
     <small>Code &amp; Canvas · codeandcanvas.net</small>
   </main>
-</body>
+<script>document.getElementById('retry').addEventListener('click', function () { location.reload(); });</script>
+  </body>
 </html>

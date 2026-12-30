@@ -28,6 +28,8 @@ if grep -rqE 'assets/media/[^" )]+\.png|assets/fonts/[^" )]+\.ttf' dist --includ
 fi
 rm -f dist/assets/media/*.png dist/assets/fonts/*.ttf
 rm -rf 'dist/assets/brand/Brand Owners' # uncropped portrait originals
+# PHP lead endpoint for Hostinger. Vercel would publish the source as text.
+if [ -z "${VERCEL:-}" ]; then mkdir -p dist/api && cp server/php/index.php dist/api/index.php; fi
 # /_vercel/insights only exists on Vercel; elsewhere it is a 404 on every page.
 if [ -z "${VERCEL:-}" ]; then
   find dist -name '*.html' -exec sed -i.bak '/\/_vercel\/insights\/script\.js/d' {} +

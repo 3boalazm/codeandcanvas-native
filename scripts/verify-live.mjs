@@ -199,7 +199,8 @@ let apiStatus = 'not checked';
 try {
   const res = await fetch(`${BASE}/api/health`, { headers: { 'User-Agent': 'cc-live-verify/2.0' } });
   const body = await res.text();
-  const live = res.status === 200 && /"ok":\s*true/.test(body);
+  // The PHP lead endpoint answers here too, but it says booking:false.
+  const live = res.status === 200 && /"ok":\s*true/.test(body) && !/"booking":\s*false/.test(body);
   apiStatus = live ? `live (${(JSON.parse(body).commit || 'unknown').slice(0, 7)})` : `HTTP ${res.status}`;
   const required = process.env.CC_REQUIRE_API === '1';
   out.push({

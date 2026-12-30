@@ -33,6 +33,8 @@ window.CC_CONFIG = Object.freeze({
 
 Only same-origin paths beginning `/api/` are accepted. Never put tokens, secrets or trusted prices in this public file. A form's non-empty `data-endpoint` overrides its configured endpoint. Third-party measurement IDs stay empty until the legal policies are signed off; loading a provider requires **both** a configured ID and `cc-analytics-consent=granted`.
 
+**Live site (Hostinger):** `server/php/index.php` is built to `/api/index.php` and answers `/api/contact`, `/api/newsletter` and `/api/career`: it stores each lead in `../cc-data/leads-YYYY-MM.jsonl` (outside `public_html`) and emails `info@codeandcanvas.net`. Booking and the Lead Desk still need `server/api.mjs`. Test with `sh scripts/smoke-php.sh`.
+
 Runtime secrets come from the environment only: `CC_ADMIN_TOKEN` (Lead Desk + admin API), `CC_NOTIFY_WEBHOOK` (optional notification target), `CC_DATA_DIR` (optional store location), `CC_BUILD_COMMIT` (build fingerprint). The `cc-local-admin` default is review-only and `dev-server.mjs` warns when it is unset.
 
 ## 2. Form contract

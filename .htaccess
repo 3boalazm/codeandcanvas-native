@@ -1,0 +1,121 @@
+# Generated from _redirects for Hostinger (LiteSpeed/Apache)
+Options -Indexes
+DirectoryIndex index.html
+DirectorySlash On
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+AddType image/svg+xml .svg
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# www -> apex
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
+# Hide the Git checkout that Hostinger's Git deploy leaves in public_html
+RewriteRule (^|/)\.git(/|$) - [R=404,L]
+
+# CSS/JS links carry ?v=<content hash>, so those exact URLs never change
+RewriteCond %{QUERY_STRING} ^v=[0-9a-f]{6,}$
+RewriteRule ^assets/.+\.(css|js)$ - [E=CC_IMMUTABLE:1]
+
+# Lead forms (server/php/index.php)
+RewriteRule ^api/(health|contact|newsletter|career)/?$ api/index.php [L]
+
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Legacy WordPress URLs -> native routes
+RewriteRule ^blogs/?$ /blog/ [R=301,L,NE]
+RewriteRule ^healthcare-hub/?$ /healthcare/ [R=301,L,NE]
+RewriteRule ^solutions/?$ /services/ [R=301,L,NE]
+RewriteRule ^our-team/?$ /team/ [R=301,L,NE]
+RewriteRule ^elementor-6205/?$ /team/ [R=301,L,NE]
+RewriteRule ^account-center/?$ /resources/ [R=301,L,NE]
+RewriteRule ^my-account/?$ /resources/ [R=301,L,NE]
+RewriteRule ^shop/?$ /books/ [R=301,L,NE]
+RewriteRule ^product/?$ /books/ [R=301,L,NE]
+RewriteRule ^product-category(/.*)?$ /books/ [R=301,L,NE]
+RewriteRule ^wp-login\.php/?$ /login/ [R=301,L,NE]
+RewriteRule ^wp-admin(/.*)?$ /login/ [R=301,L,NE]
+RewriteRule ^strategic-branding-differentiation-vs-visual-identity/?$ /blog/why-most-brands-look-different-but-feel-the-same/ [R=301,L,NE]
+RewriteRule ^full-brand-identity/?$ /creative-services/#ma-03 [R=301,L,NE]
+RewriteRule ^it-solutions/?$ /technology-services/ [R=301,L,NE]
+RewriteRule ^data-analysis/?$ /technology-services/#ab-03 [R=301,L,NE]
+RewriteRule ^feed/?$ /blog/ [R=301,L,NE]
+RewriteRule ^portfolio/?$ /work/ [R=301,L,NE]
+RewriteRule ^our-work/?$ /work/ [R=301,L,NE]
+RewriteRule ^book-a-call/?$ /book/ [R=301,L,NE]
+RewriteRule ^booking/?$ /book/ [R=301,L,NE]
+RewriteRule ^appointments/?$ /book/ [R=301,L,NE]
+RewriteRule ^locations/?$ /saudi-arabia/ [R=301,L,NE]
+RewriteRule ^ksa/?$ /saudi-arabia/ [R=301,L,NE]
+RewriteRule ^saudi/?$ /saudi-arabia/ [R=301,L,NE]
+RewriteRule ^eg/?$ /egypt/ [R=301,L,NE]
+RewriteRule ^egypt-services/?$ /egypt/ [R=301,L,NE]
+RewriteRule ^claim-register/?$ /claims/ [R=301,L,NE]
+RewriteRule ^library/?$ /resources/ [R=301,L,NE]
+RewriteRule ^design-system/?$ /system/ [R=301,L,NE]
+RewriteRule ^why-startups-waste-money-wrong-product/?$ /blog/why-startups-waste-money-wrong-product/ [R=301,L,NE]
+RewriteRule ^how-to-turn-a-business-idea-into-a-market-ready-digital-product/?$ /blog/how-to-turn-a-business-idea-into-a-market-ready-digital-product/ [R=301,L,NE]
+RewriteRule ^why-software-development-alone-wont-solve-your-business-problems/?$ /blog/why-software-development-alone-wont-solve-your-business-problems/ [R=301,L,NE]
+RewriteRule ^what-digital-transformation-actually-means-for-smes/?$ /blog/what-digital-transformation-actually-means-for-smes/ [R=301,L,NE]
+RewriteRule ^how-product-thinking-creates-sustainable-business-growth/?$ /blog/how-product-thinking-creates-sustainable-business-growth/ [R=301,L,NE]
+RewriteRule ^why-most-brands-look-different-but-feel-the-same/?$ /blog/why-most-brands-look-different-but-feel-the-same/ [R=301,L,NE]
+RewriteRule ^from-brand-identity-to-brand-systems/?$ /blog/from-brand-identity-to-brand-systems/ [R=301,L,NE]
+RewriteRule ^brand-identity-to-brand-systems/?$ /blog/from-brand-identity-to-brand-systems/ [R=301,L,NE]
+RewriteRule ^design-systems-operating-system-modern-digital-products/?$ /blog/design-systems-operating-system-modern-digital-products/ [R=301,L,NE]
+RewriteRule ^creative-strategy-in-the-age-of-generative-ai/?$ /blog/creative-strategy-in-the-age-of-generative-ai/ [R=301,L,NE]
+RewriteRule ^creative-strategy-generative-ai-age/?$ /blog/creative-strategy-in-the-age-of-generative-ai/ [R=301,L,NE]
+RewriteRule ^experience-design-business-growth-driver/?$ /blog/experience-design-business-growth-driver/ [R=301,L,NE]
+RewriteRule ^product/marketing-fundamentals/?$ /books/marketing-fundamentals/ [R=301,L,NE]
+RewriteRule ^basics-of-brand-identity/?$ /books/basics-of-visual-identity/ [R=301,L,NE]
+RewriteRule ^product/basics-of-visual-identity/?$ /books/basics-of-visual-identity/ [R=301,L,NE]
+RewriteRule ^product/basics-of-graphic-design/?$ /books/basics-of-graphic-design/ [R=301,L,NE]
+RewriteRule ^product/دليل-تجربة-وواجهة-المستخدم/?$ /books/ui-ux-handbook/ [R=301,L,NE]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=15552000"
+Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-/pzZLcb8BD0UJPcUanUx/7CuJxDIVpof6ntyfAjPibY=' 'sha256-1F+LcZnuTjRfauYmoXIlixxFtAf14p7hSUf9LNUo5Ew=' 'sha256-6+AmyFiEFMAU4fbYkttRRlWQ23FuyaT1Cx9YOz4CSCw=' 'sha256-Hdex+8Cf42TUC5HAfyn2CSeIw7R3Cd5+2k3BeW8G6l0=' 'sha256-LSHPlA7RO8wlj4FV5cWsVfXjXNgQ4DiSOKQ+LB+9YvI=' 'sha256-YRHrQxV2VnSb4O3oE9OBGGsTSQYZ7+O6Zz4NVQZFXsY=' 'sha256-hrJYTIW+W4JEVeiCp2Eqn0Eul5PFXOltBZjAzXRn+KM=' 'sha256-mDur37PMgnUQMCO2S+802WsJbRezIk2LeL7xPUzyhQ8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+<FilesMatch "\.html$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+<FilesMatch "\.(woff2?|ttf|otf)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+Header set Cache-Control "public, max-age=31536000, immutable" env=CC_IMMUTABLE
+</FilesMatch>
+<FilesMatch "\.(svg|png|jpe?g|webp)$">
+Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+</FilesMatch>
+# The app shell is revalidated on every visit. Later Header set directives win,
+# so sw.js must NOT inherit the one-hour cache above.
+<FilesMatch "^sw\.js$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+Header set Service-Worker-Allowed "/"
+</FilesMatch>
+<FilesMatch "^manifest\.webmanifest$">
+Header set Cache-Control "public, max-age=3600"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/manifest+json image/svg+xml text/xml application/xml text/plain
+</IfModule>

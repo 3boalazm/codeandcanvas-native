@@ -1,0 +1,209 @@
+[
+ {
+  "code": "AB-01",
+  "titleArabic": "العمارة المؤسسية والاستراتيجية",
+  "titleEnglish": "Enterprise Architecture & Strategy",
+  "track": "technology",
+  "priceText": "$1,000 – $5,000",
+  "duration": "2–8 weeks · TOGAF ADM",
+  "summary": "مشاريع شاملة متوافقة مع TOGAF — من تقييم الوضع الحالي إلى رؤية الوضع المستهدف وخارطة طريق انتقالية على مراحل بحوكمة واضحة. كل قرار يعود إلى مصفوفة مواءمة الأعمال مع التقنية."
+ },
+ {
+  "code": "AB-02",
+  "titleArabic": "التحول الرقمي في الرعاية الصحية",
+  "titleEnglish": "Healthcare Digital Transformation",
+  "track": "technology",
+  "priceText": "$3,000 – $8,000",
+  "duration": "4–8 weeks · EMRAM-informed",
+  "summary": "تحوّلات المستشفيات والعيادات وفق معايير جاهزية مراحل EMRAM — من اختيار نظام السجلات الطبية الإلكترونية ونشر التشغيل البيني إلى جاهزية CBAHI وعمارة متوائمة مع NORA. بسياق مسارات عمل سريرية موثّقة."
+ },
+ {
+  "code": "AB-03",
+  "titleArabic": "هندسة البيانات والتحليلات",
+  "titleEnglish": "Data Architecture & Analytics",
+  "track": "technology",
+  "priceText": "$800 – $3,500",
+  "duration": "1–4 weeks · Power BI · Python",
+  "summary": "من تصميم حوكمة البيانات إلى خطوط ODS ← EDW ومنصات ذكاء أعمال إنتاجية — أساس البيانات الذي يغذّي لوحات المؤشرات ونماذج التعلم الآلي والقرارات التنفيذية. ليست تقارير استرجاعية، بل ذكاء قرار."
+ },
+ {
+  "code": "AB-04",
+  "titleArabic": "عمارة الحلول",
+  "titleEnglish": "Solution Architecture",
+  "track": "technology",
+  "priceText": "Custom scope",
+  "duration": "Java · Spring · PostgreSQL",
+  "summary": "عمارات قائمة على الواجهات البرمجية أولًا بلغة Java/Spring Boot و Node.js — خدمات مصغّرة وواجهات REST وتصميم قواعد البيانات وتحليل OODA يربط المنتج بالمنصة. من الفكرة إلى توثيق معماري قابل للنشر."
+ },
+ {
+  "code": "AB-05",
+  "titleArabic": "التحديث السحابي وتحديث المنصات",
+  "titleEnglish": "Cloud & Platform Modernization",
+  "track": "technology",
+  "priceText": "$2,500 – $6,000",
+  "duration": "3–6 weeks · Docker · K8s",
+  "summary": "هجرة سحابية وتحديث منصات بمنهج العمارة أولًا — تقييم الأحمال وتقييم المزوّدين ووضعية التوافر العالي/التعافي من الكوارث وسجل المخاطر ونموذج تكلفة إجمالية لثلاث سنوات. مصمَّم لتقليل المخاطر لا لمجرد النقل."
+ },
+ {
+  "code": "AB-06",
+  "titleArabic": "الاستشارات التنفيذية ومكاتب إدارة المشاريع",
+  "titleEnglish": "Executive & PMO Advisory",
+  "track": "technology",
+  "priceText": "Weekly · Retainer",
+  "duration": "PMO · SOW Review · Advisory",
+  "summary": "مستشار موثوق لرؤساء مجالس الإدارة ومديري تقنية المعلومات ومكاتب إدارة المشاريع — عروض المورّدين ودعم الحوكمة الأسبوعي واستشارات الخبراء عبر دورة حياة البرنامج. صوت معماري مستقل على طاولة القرار."
+ },
+ {
+  "code": "MA-01",
+  "titleArabic": "سبرنت تصميم الشعار",
+  "titleEnglish": "Logo Design Sprint",
+  "track": "creative",
+  "priceText": "$170 – $260",
+  "duration": "7–10 days · 50/50",
+  "summary": "ثلاثة اتجاهات مفاهيمية استراتيجية مبنية من الصفر — كلٌّ منها مرتكز على شخصية علامتك وموقعها في السوق. يُصقل اتجاه واحد حتى الصيغة النهائية ويُسلَّم بكل الصيغ التي ستحتاجها."
+ },
+ {
+  "code": "MA-02",
+  "titleArabic": "أساسيات الهوية البصرية",
+  "titleEnglish": "Brand Identity Essentials",
+  "track": "creative",
+  "priceText": "$640 – $1,065",
+  "duration": "3–4 weeks · 50/25/25",
+  "summary": "تدقيق للعلامة + بحث في المنافسين + منظومة شعار كاملة + ألوان + خطوط + دليل معايير بصرية من ⁦12–18⁩ صفحة + 3 تطبيقات رئيسية. النطاق المناسب لمعظم العلامات الناشئة."
+ },
+ {
+  "code": "MA-03",
+  "titleArabic": "منظومة العلامة الكاملة",
+  "titleEnglish": "Full Brand System",
+  "track": "creative",
+  "priceText": "$1,490 – $2,975+",
+  "duration": "5–7 weeks · 50/25/25",
+  "summary": "ليست مجرد شعار — بل نظام تشغيل لعلامتك. وثيقة استراتيجية كاملة وهوية بصرية متكاملة وتركيب ثنائي اللغة (عربي/إنجليزي) وعناصر العلامة ودليل من ⁦25–40⁩ صفحة وورشة تدريبية."
+ },
+ {
+  "code": "MA-04",
+  "titleArabic": "أنظمة التصميم والهوية البصرية",
+  "titleEnglish": "Visual & Design Systems",
+  "track": "creative",
+  "priceText": "$340 – $1,500+",
+  "duration": "2–4 weeks · Custom",
+  "summary": "أنظمة تصميم قائمة على الرموز (Tokens) للرقمي والمطبوع — حزم السوشيال ميديا وقوالب العروض ومكتبات مكوّنات Figma. مبنية ليدير فريقك العلامة دون الحاجة الدائمة إلى مصمم."
+ },
+ {
+  "code": "MA-05",
+  "titleArabic": "تصميم المواقع و WordPress",
+  "titleEnglish": "Web Design & WordPress",
+  "track": "creative",
+  "priceText": "$255 – $1,105",
+  "duration": "2–5 weeks · 50/50",
+  "summary": "مواقع متجاوبة تُصمَّم في Figma وتُبنى على WordPress. بقيادة تجربة المستخدم ومتوافقة مع العلامة وبأولوية للجوال وثنائية اللغة عربي/إنجليزي مع دعم كامل للاتجاه من اليمين لليسار. تشمل إعداد SEO ودعمًا لستة أشهر بعد الإطلاق."
+ },
+ {
+  "code": "MA-06",
+  "titleArabic": "منصة ويب مخصّصة",
+  "titleEnglish": "Custom Web Platform",
+  "track": "creative",
+  "priceText": "$1,275 – $2,975",
+  "duration": "4–8 weeks · 50/25/25",
+  "summary": "Next.js لمؤسسي منتجات SaaS والعلامات الطموحة — الأداء أولًا، ثنائية اللغة إنجليزي/عربي مع RTL، ودرجة Lighthouse أعلى من 90. ملكية كاملة للشفرة المصدرية."
+ },
+ {
+  "code": "MA-07",
+  "titleArabic": "تصميم المطبوعات والتغليف",
+  "titleEnglish": "Print & Packaging Design",
+  "track": "creative",
+  "priceText": "From $22",
+  "duration": "3–7 days · À la carte",
+  "summary": "مطبوعات جاهزة للإنتاج — تغليف وبروشورات ولافتات ورول-أب ونشرات وملصقات. تجهيز ملفات CMYK صحيح للطباعة الأوفست والرقمية. تشمل هوامش القص وعلامات التشذيب وملفات PDF جاهزة للطباعة."
+ },
+ {
+  "code": "MA-08",
+  "titleArabic": "الإخراج الفني والإنتاج",
+  "titleEnglish": "Art Direction & Production",
+  "track": "creative",
+  "priceText": "Custom scope",
+  "duration": "1–2 weeks · 50/50",
+  "summary": "تصوير فوتوغرافي وفيديو وكتابة نصوص وتعليق صوتي وهندسة صوت — إنتاج محتوى كامل للحملات والسوشيال ميديا ويوتيوب. بقيادة إخراجية ونصوص ثنائية اللغة."
+ },
+ {
+  "code": "MA-09",
+  "titleArabic": "اشتراك تصميم السوشيال ميديا",
+  "titleEnglish": "Social Media Design Retainer",
+  "track": "creative",
+  "priceText": "$170 – $255 / mo",
+  "duration": "Monthly · min. 3 months",
+  "summary": "من 15 إلى 20 تصميمًا شهريًا متسقًا مع العلامة. قوالب مخصّصة داخل نظام تصميمك — لا قوالب جاهزة ولا Canva. تشمل ملفات Figma المصدرية."
+ },
+ {
+  "code": "MA-10",
+  "titleArabic": "اشتراك التصميم التسويقي الشامل",
+  "titleEnglish": "Full Marketing Design Retainer",
+  "track": "creative",
+  "priceText": "$425 – $640 / mo",
+  "duration": "Monthly · min. 3 months",
+  "summary": "سوشيال + مطبوعات + رقمي + فيديو خفيف. اشتراك واحد — كل احتياجات محتوى علامتك من مصمم يعرف علامتك عن ظهر قلب."
+ },
+ {
+  "code": "HC-01",
+  "titleArabic": "الإطلاق الرقمي للعيادات",
+  "titleEnglish": "Clinic Digital Launch",
+  "track": "healthcare",
+  "priceText": "$3,500 – $7,000+",
+  "duration": "5–7 weeks · Combined",
+  "summary": "هوية العلامة + حضور رقمي ثنائي اللغة + نظام حجوزات + حضور على Google + حزمة سوشيال ميديا — ضمن مشروع واحد موجَّه للرعاية الصحية. واعٍ بمتطلبات CBAHI · عربي + إنجليزي."
+ },
+ {
+  "code": "HC-02",
+  "titleArabic": "ذكاء الأعمال في الرعاية الصحية",
+  "titleEnglish": "Healthcare Business Intelligence",
+  "track": "healthcare",
+  "priceText": "$1,500 – $3,500",
+  "duration": "2–3 weeks · CBAHI KPIs",
+  "summary": "من البيانات التشغيلية السريرية ← إلى لوحات المؤشرات التنفيذية ← إلى رؤى تطوير الأعمال ← إلى القرارات التجارية. مكتبة مؤشرات CBAHI مضمّنة كأساس."
+ },
+ {
+  "code": "HC-03",
+  "titleArabic": "استشارات اختيار نظام HIS",
+  "titleEnglish": "HIS Selection Advisory",
+  "track": "healthcare",
+  "priceText": "$2,500 – $5,000",
+  "duration": "3–5 weeks · CBAHI-informed",
+  "summary": "اختيار مورّد نظام HIS مبني على الأدلة مع رسم مسارات العمل السريرية وتقييم الموردين وقالب طلب عروض (RFP) ومراجعة العقد."
+ },
+ {
+  "code": "HC-04",
+  "titleArabic": "حزمة هوية العيادة",
+  "titleEnglish": "Clinic Brand Identity Kit",
+  "track": "healthcare",
+  "priceText": "$1,500 – $2,500",
+  "duration": "3–4 weeks · 8-stage V2",
+  "summary": "منظومة هوية متكاملة مصممة للرعاية الصحية — إشارات ثقة للمرضى وتصميم واعٍ بالمتطلبات التنظيمية وتسليم ثنائي اللغة عربي/إنجليزي."
+ },
+ {
+  "code": "HC-05",
+  "titleArabic": "تقييم العمارة المؤسسية للرعاية الصحية",
+  "titleEnglish": "Healthcare EA Assessment",
+  "track": "healthcare",
+  "priceText": "$1,500 – $3,500",
+  "duration": "2–3 weeks · EMRAM-informed",
+  "summary": "تقييم مرتكز على TOGAF مع تحديد مرحلة EMRAM وتقرير فجوات الجاهزية لـ CBAHI والمواءمة مع NORA وخارطة طريق تقنية لمدة 90 يومًا."
+ },
+ {
+  "code": "CC-01",
+  "titleArabic": "باقة الإطلاق الرقمي",
+  "titleEnglish": "Digital Launch Package",
+  "track": "combined",
+  "priceText": "$3,500 – $7,000+",
+  "duration": "6–8 weeks · 50/25/25",
+  "summary": "هوية العلامة + موقع ثنائي اللغة + منظومة إطلاق رقمي بتموضع قابل للتوسع. موجز واحد، كلا المؤسسَين، وبلا فجوات تسليم — أسرع طريق من الفكرة إلى حضور جاهز للسوق."
+ },
+ {
+  "code": "CC-02",
+  "titleArabic": "استشارات تطوير الأعمال",
+  "titleEnglish": "Business Development Advisory",
+  "track": "combined",
+  "priceText": "$1,500 – $4,000",
+  "duration": "2–4 weeks · 50/50",
+  "summary": "التموضع وتصميم العرض وهيكلة الدخول إلى السوق للمؤسسين والشركات الصغيرة والمتوسطة — طبقة تطوير الأعمال التي تقرّر ما الذي ينبغي بناؤه من هوية وتقنية في المقام الأول."
+ }
+]

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e7eaed">
+  <title>لوحة التحكم — Code & Canvas</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    // Applies the saved theme and accent before the first paint, so a dark-mode user never sees a white flash.
+    (function () {
+      try {
+        var root = document.documentElement
+        var read = function (key) { return localStorage.getItem("cc-admin-" + key) }
+        if (read("theme") === "dark") {
+          root.dataset.theme = "dark"
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute("content", "#050f1b")
+        }
+        var accent = read("accent")
+        if (accent && accent !== "nile") root.dataset.accent = accent
+      } catch (e) { /* storage blocked: defaults apply */ }
+    })()
+  </script>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+  <link rel="preload" href="/admin/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/admin/assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <div id="root"><p class="loading">جارٍ التحميل…</p></div>
+  <noscript><p class="loading">لوحة التحكم تحتاج JavaScript.</p></noscript>
+  <script type="module" src="/admin/assets/app.js"></script>
+</body>
+</html>

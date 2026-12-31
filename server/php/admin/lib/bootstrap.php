@@ -50,7 +50,7 @@ function cc_config(): array
 {
     static $config = null;
     if ($config === null) {
-        $config = ['site_url' => 'https://codeandcanvas.net', 'inbox' => 'info@codeandcanvas.net', 'sender' => 'website@codeandcanvas.net'];
+        $config = ['site_url' => 'https://codeandcanvas.net', 'inbox' => 'info@codeandcanvas.net, contact@codeandcanvas.net', 'sender' => 'website@codeandcanvas.net'];
         $file = cc_root() . '/config.php';
         if (is_file($file)) {
             $loaded = require $file;

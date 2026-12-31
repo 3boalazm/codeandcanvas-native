@@ -77,6 +77,8 @@ async function firstAdmin() {
   ok('setup is closed without the code', r.status === 403, r);
   r = await admin('setup_request', { body: {} });
   ok('setup code can be requested', r.status === 200 && r.json.sent === true, r);
+  const to = readFileSync(join(T, 'mail.txt'), 'utf8').match(/^To: (.*)$/m)?.[1] ?? '';
+  ok('the code is mailed to both studio addresses', to.includes('info@codeandcanvas.net') && to.includes('contact@codeandcanvas.net'), to);
   ok('the code never appears in the response', !JSON.stringify(r.json).match(/[A-F0-9]{6}-/), r);
   const token = readFileSync(join(DATA, 'admin/setup-code.txt'), 'utf8').trim();
   r = await admin('setup', { body: { token, email: 'admin@example.com', name: 'مدير تجربة', password: PASS } });

@@ -80,7 +80,7 @@ function setupRequest() {
     btn.disabled = true
     try {
       const { sent } = await api.requestSetup()
-      note.replaceChildren(sent ? "الكود اتبعت على info@codeandcanvas.net وصالح ساعة. لو ما وصلش هتلاقيه في hPanel، File Manager، الملف " : "الإيميل ما اتبعتش. هتلاقي الكود في hPanel، File Manager، الملف ",
+      note.replaceChildren(sent ? "الكود اتبعت على info@codeandcanvas.net و contact@codeandcanvas.net، وصالح ساعة. لو ما وصلش هتلاقيه في hPanel، File Manager، الملف " : "الإيميل ما اتبعتش. هتلاقي الكود في hPanel، File Manager، الملف ",
         h("code", { class: "ltr", text: "cc-data/admin/setup-code.txt" }))
     } catch (e) { note.textContent = e.message } finally { btn.disabled = false }
   } }, icon("mail"), "ابعتلي كود الإعداد")

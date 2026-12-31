@@ -13,7 +13,7 @@ The Nile Pharma Food store admin, same layout, styles and components, pointed at
 ## First account
 
 1. Open `/admin/`. With no accounts yet it shows the setup form.
-2. Ask for the code. It is mailed to `info@codeandcanvas.net` and also written to `cc-data/admin/setup-code.txt`, valid for one hour, once.
+2. Ask for the code. It is mailed to `info@codeandcanvas.net` and `contact@codeandcanvas.net`, and also written to `cc-data/admin/setup-code.txt`, valid for one hour, once.
 3. Create the account, then turn on two-step sign-in from the account menu.
 
 ## Data
@@ -30,7 +30,7 @@ Admins see everything. Editors see the content plan, media and services, never l
 
 ## Optional `cc-data/admin/config.php`
 
-Returns an array: `google` (`client_id`, `client_secret`), `require_2fa`, `max_upload_bytes`, `trust_forwarded_for`.
+Returns an array: `inbox` (who gets the setup code, comma-separated), `google` (`client_id`, `client_secret`), `require_2fa`, `max_upload_bytes`, `trust_forwarded_for`.
 
 ## Working on it
 
